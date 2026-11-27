@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ Информатика // Задание №4: Кратчайший путь по таблице и графу</title>
+<style>
+  :root {
+    --bg-main: #f5f7fa;
+    --card-bg: #ffffff;
+    --card-inner: #eef2f6;
+    --border-main: #cbd5e1;
+    --accent-cobalt: #2563eb;
+    --accent-cobalt-light: #dbeafe;
+    --accent-emerald: #059669;
+    --accent-emerald-light: #d1fae5;
+    --accent-purple: #7c3aed;
+    --accent-purple-light: #ede9fe;
+    --accent-amber: #d97706;
+    --accent-amber-light: #fef3c7;
+    --accent-rose: #e11d48;
+    --accent-rose-light: #ffe4e6;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: linear-gradient(135deg, #f5f7fa 0%, #edf2f7 60%, #e2e8f0 100%); color: var(--text-main); min-height: 100vh; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; }
+  
+  .wrapper { max-width: 1000px; width: 100%; display: flex; flex-direction: column; gap: 18px; }
+
+  /* Header */
+  .header-card {
+    background: var(--card-bg); border: 1px solid var(--border-main); border-radius: 24px; padding: 22px 28px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.04); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-cobalt); background: var(--accent-cobalt-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; }
+  .title { font-size: 25px; font-weight: 800; color: var(--text-main); }
+  .desc { font-size: 14px; color: var(--text-muted); line-height: 1.45; }
+
+  .timer-box { background: var(--card-inner); border: 1px solid var(--border-main); border-radius: 18px; padding: 10px 18px; text-align: center; min-width: 165px; }
+  .timer-val { font-size: 26px; font-weight: 800; font-family: "Consolas", monospace; color: var(--accent-cobalt); }
+  .timer-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+  .timer-btns { display: flex; gap: 5px; justify-content: center; }
+  .btn-t { background: #fff; border: 1px solid var(--border-main); border-radius: 7px; font-size: 11px; font-weight: 700; padding: 2px 8px; cursor: pointer; }
+
+  /* Student Bar */
+  .student-bar {
+    background: var(--card-bg); border: 1.5px solid var(--accent-cobalt-light); border-radius: 20px; padding: 14px 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .student-inputs { display: flex; gap: 10px; flex: 1; min-width: 280px; }
+  .student-field { flex: 2; background: var(--card-inner); border: 1.5px solid var(--border-main); border-radius: 12px; padding: 9px 14px; font-size: 14.5px; font-weight: 600; outline: none; }
+  .student-class { flex: 1; max-width: 130px; background: var(--card-inner); border: 1.5px solid var(--border-main); border-radius: 12px; padding: 9px 12px; font-size: 14.5px; font-weight: 600; outline: none; }
+  .btn-report { background: var(--accent-emerald); color: #fff; border: none; border-radius: 12px; font-size: 13px; font-weight: 700; padding: 10px 16px; cursor: pointer; }
+  .btn-download { background: var(--card-inner); color: var(--text-main); border: 1px solid var(--border-main); border-radius: 12px; font-size: 13px; font-weight: 700; padding: 10px 14px; cursor: pointer; }
+
+  /* Filters */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; background: var(--card-bg); padding: 10px 14px; border-radius: 18px; border: 1px solid var(--border-main); }
+  .filter-btn { padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--card-inner); border: 1px solid var(--border-main); color: var(--text-muted); }
+  .filter-btn.active { background: var(--accent-cobalt); color: #fff; border-color: var(--accent-cobalt); }
+
+  /* Stats */
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border-main); border-radius: 16px; padding: 12px; text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 800; color: var(--accent-cobalt); }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+  /* Main Arena */
+  .arena-card { background: var(--card-bg); border: 1px solid var(--border-main); border-radius: 24px; padding: 26px 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.04); }
+  .arena-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-main); }
+  .arena-num { font-size: 15px; font-weight: 800; color: var(--accent-cobalt); }
+  .arena-badge { padding: 5px 12px; border-radius: 14px; font-size: 11.5px; font-weight: 800; background: var(--accent-purple-light); color: var(--accent-purple); }
+
+  .content-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: center; margin-bottom: 20px; }
+  @media (max-width: 780px) { .content-grid { grid-template-columns: 1fr; } }
+
+  /* Adjacency Matrix Table */
+  .adj-table { width: 100%; border-collapse: collapse; border: 2px solid var(--border-main); background: #fff; }
+  .adj-table th, .adj-table td { border: 1.5px solid var(--border-main); width: 42px; height: 40px; text-align: center; font-size: 15px; font-weight: 700; }
+  .adj-table th { background: var(--accent-cobalt-light); color: var(--accent-cobalt); }
+  .adj-table td.diag { background: #94a3b8; }
+  .adj-table td.forbidden { background: var(--accent-rose-light); color: var(--accent-rose); text-decoration: line-through; }
+
+  .question-box { background: var(--card-inner); padding: 18px 20px; border-radius: 16px; border-left: 4px solid var(--accent-cobalt); font-size: 16px; line-height: 1.6; }
+
+  .input-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  input[type="text"] { flex: 1; background: #fff; border: 2px solid var(--border-main); border-radius: 12px; padding: 12px 18px; font-size: 16px; font-weight: 600; outline: none; }
+  input[type="text"]:focus { border-color: var(--accent-cobalt); }
+
+  button.act { cursor: pointer; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-check { background: var(--accent-cobalt); color: #fff; }
+  .btn-hint { background: var(--accent-amber-light); color: var(--accent-amber); border: 1px solid rgba(217,119,6,0.3); padding: 10px 16px; }
+  .btn-hint:disabled { background: var(--card-inner); color: var(--text-muted); cursor: not-allowed; opacity: 0.65; }
+  .btn-nav { background: var(--card-inner); color: var(--text-main); border: 1px solid var(--border-main); padding: 10px 16px; }
+
+  .actions-row { display: flex; justify-content: space-between; align-items: center; }
+
+  .feedback { margin-top: 16px; padding: 14px 18px; border-radius: 12px; font-size: 14.5px; display: none; line-height: 1.55; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--accent-emerald-light); border: 1px solid rgba(5,150,105,0.3); color: #065f46; }
+  .feedback.wrong { background: var(--accent-rose-light); border: 1px solid rgba(225,29,72,0.3); color: #9f1239; }
+
+  /* Interactive SVG Graph Solution Box */
+  .solution-visual { margin-top: 16px; background: var(--card-inner); border: 1.5px solid var(--accent-cobalt-light); border-radius: 18px; padding: 18px; display: none; }
+  .sol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 780px) { .sol-grid { grid-template-columns: 1fr; } }
+  svg.graph-svg { width: 100%; max-width: 380px; height: 260px; background: #fff; border-radius: 14px; border: 1px solid var(--border-main); }
+
+  /* Matrix Grid */
+  .grid-card { background: var(--card-bg); border: 1px solid var(--border-main); border-radius: 22px; padding: 20px 26px; }
+  .matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin-top: 12px; }
+  .m-btn { height: 40px; border-radius: 10px; background: var(--card-inner); border: 1px solid var(--border-main); font-weight: 800; cursor: pointer; }
+  .m-btn.current { border-color: var(--accent-cobalt); background: var(--accent-cobalt-light); color: var(--accent-cobalt); }
+  .m-btn.solved { background: var(--accent-emerald-light); border-color: var(--accent-emerald); color: #065f46; }
+  .m-btn.failed { background: var(--accent-rose-light); border-color: var(--accent-rose); color: #9f1239; }
+
+  /* Modal */
+  .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-card { background: #fff; max-width: 580px; width: 100%; border-radius: 20px; padding: 24px; }
+  .modal-text { width: 100%; height: 220px; background: var(--card-inner); border: 1px solid var(--border-main); border-radius: 12px; padding: 12px; font-family: "Consolas", monospace; font-size: 13px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header-card">
+    <div>
+      <div class="tag">ОГЭ Информатика // Задание №4</div>
+      <h1 class="title">Тренажёр: Анализ моделей и графы</h1>
+      <p class="desc">20 официальных задач (базовый путь, обязательный пункт, запрещённый пункт). Живая визуализация графа при разборе!</p>
+    </div>
+    <div class="timer-box">
+      <div class="timer-lbl">⏱ ТАЙМЕР ПРАКТИКИ</div>
+      <div class="timer-val" id="timerDisplay">20:00</div>
+      <div class="timer-btns">
+        <button class="btn-t" onclick="startTimer()">Старт</button>
+        <button class="btn-t" onclick="pauseTimer()">Пауза</button>
+        <button class="btn-t" onclick="resetTimer()">20:00</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="student-bar">
+    <div class="student-inputs">
+      <input type="text" id="studentName" class="student-field" placeholder="Фамилия и имя ученика..." oninput="saveInfo()">
+      <input type="text" id="studentClass" class="student-class" placeholder="Класс (9А)" oninput="saveInfo()">
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-report" onclick="showReport()">📋 Сдать работу учителю</button>
+      <button class="btn-download" onclick="downloadTxt()">📥 Скачать отчёт</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all')">Все 20 задач</button>
+    <button class="filter-btn" onclick="setFilter('Базовый')">Базовый путь</button>
+    <button class="filter-btn" onclick="setFilter('Через')">Через пункт X</button>
+    <button class="filter-btn" onclick="setFilter('Без')">Без пункта X</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-val" id="stSolved">0 / 20</div><div class="stat-lbl">Решено верно</div></div>
+    <div class="stat-card"><div class="stat-val" id="stStreak">0 🔥</div><div class="stat-lbl">Серия побед</div></div>
+    <div class="stat-card"><div class="stat-val" id="stAcc">0%</div><div class="stat-lbl">Точность</div></div>
+    <div class="stat-card"><div class="stat-val" id="stMark">—</div><div class="stat-lbl">Оценка</div></div>
+  </div>
+
+  <div class="arena-card">
+    <div class="arena-top">
+      <div class="arena-num" id="taskNum">ЗАДАЧА #1 ИЗ 20</div>
+      <div class="arena-badge" id="taskBadge">ЗАДАНИЕ 4</div>
+    </div>
+
+    <div class="content-grid">
+      <div id="tableWrap"></div>
+      <div class="question-box" id="questionText"></div>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="ansInput" placeholder="Введите длину кратчайшего пути (число)..." autocomplete="off">
+      <button class="act btn-check" onclick="checkAns()">ПРОВЕРИТЬ</button>
+    </div>
+
+    <div class="actions-row">
+      <div>
+        <button class="act btn-nav" onclick="prevTask()">← Назад</button>
+        <button class="act btn-nav" onclick="nextTask()">Вперёд →</button>
+      </div>
+      <button class="act btn-hint" id="hintBtn" onclick="toggleSol()" disabled>🔒 Граф и разбор (после ответа)</button>
+    </div>
+
+    <div id="fbBox" class="feedback"></div>
+
+    <!-- Визуальный граф + пошаговое решение -->
+    <div id="solVisual" class="solution-visual">
+      <div class="sol-grid">
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Визуальная модель графа (зелёным — кратчайший путь):</div>
+          <svg id="graphSvg" class="graph-svg" viewBox="0 0 380 260"></svg>
+        </div>
+        <div style="font-size:14.5px; line-height:1.6; white-space:pre-line;" id="solText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-card">
+    <div style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Навигация по заданиям</div>
+    <div class="matrix" id="matrixBox"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="repModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-card">
+    <h3 style="margin-bottom:6px;">Ведомость результатов для учителя</h3>
+    <textarea id="repArea" class="modal-text" readonly></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="act btn-nav" onclick="document.getElementById('repModal').style.display='none'">Закрыть</button>
+      <button class="act btn-check" onclick="copyRep()">Скопировать в буфер</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const allTasks = [{"num": 1, "type": "Тип 2. Обязательный пункт (Сборник 2027, Вар. 3)", "badge": "Через пункт D", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "D", 5], ["A", "E", 2], ["B", "C", 2], ["B", "D", 2], ["B", "F", 6], ["C", "D", 1], ["C", "F", 3], ["D", "E", 2], ["D", "F", 1], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": "D", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт D. Каждый пункт можно посетить только один раз.", "ans": "5", "best_path": "A → B → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт D..\n2. Оптимальный маршрут: A → B → D → F.\n3. Суммируем веса дорог: A→B (2) + B→D (2) + D→F (1) = 5."}, {"num": 2, "type": "Тип 3. Запрещённый пункт (Сборник 2027, Вар. 5)", "badge": "Без пункта C", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 3], ["A", "D", 2], ["A", "E", 6], ["B", "C", 1], ["B", "F", 5], ["C", "D", 1], ["C", "E", 2], ["C", "F", 1], ["D", "E", 2], ["E", "F", 3]], "start": "A", "end": "F", "must_pass": null, "forbid": "C", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт C. Каждый пункт можно посетить только один раз.", "ans": "7", "best_path": "A → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт C (вычёркиваем строку и столбец C в таблице!).\n2. Оптимальный маршрут: A → D → E → F.\n3. Суммируем веса дорог: A→D (2) + D→E (2) + E→F (3) = 7."}, {"num": 3, "type": "Тип 3. Запрещённый пункт (Сборник 2027, Вар. 6)", "badge": "Без пункта D", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "D", 3], ["A", "E", 4], ["B", "C", 2], ["B", "D", 2], ["B", "F", 6], ["C", "D", 1], ["C", "F", 3], ["D", "E", 2], ["D", "F", 1], ["E", "F", 4]], "start": "A", "end": "F", "must_pass": null, "forbid": "D", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт D. Каждый пункт можно посетить только один раз.", "ans": "7", "best_path": "A → B → C → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт D (вычёркиваем строку и столбец D в таблице!).\n2. Оптимальный маршрут: A → B → C → F.\n3. Суммируем веса дорог: A→B (2) + B→C (2) + C→F (3) = 7."}, {"num": 4, "type": "Тип 1. Базовый кратчайший путь (Банк ФИПИ)", "badge": "Базовый (A → E)", "nodes": ["A", "B", "C", "D", "E"], "edges": [["A", "B", 4], ["A", "C", 7], ["A", "D", 2], ["B", "C", 2], ["B", "E", 8], ["C", "D", 3], ["C", "E", 2], ["D", "E", 6]], "start": "A", "end": "E", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и E. Передвигаться можно только по дорогам, протяжённость которых указана в таблице.", "ans": "7", "best_path": "A → D → C → E", "calc": "1. Строим дерево путей из пункта A в пункт E.\n2. Оптимальный маршрут: A → D → C → E.\n3. Суммируем веса дорог: A→D (2) + D→C (3) + C→E (2) = 7."}, {"num": 5, "type": "Тип 1. Базовый кратчайший путь (Банк ФИПИ)", "badge": "Базовый (A → F)", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 3], ["A", "C", 6], ["A", "E", 9], ["B", "C", 2], ["B", "D", 5], ["C", "D", 2], ["C", "F", 7], ["D", "E", 2], ["D", "F", 3], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F. Передвигаться можно только по дорогам, указанным в таблице.", "ans": "10", "best_path": "A → B → C → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F.\n2. Оптимальный маршрут: A → B → C → D → F.\n3. Суммируем веса дорог: A→B (3) + B→C (2) + C→D (2) + D→F (3) = 10."}, {"num": 6, "type": "Тип 2. Обязательный пункт (через C)", "badge": "Через пункт C", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "C", 5], ["A", "D", 3], ["B", "C", 2], ["B", "E", 6], ["C", "D", 1], ["C", "F", 5], ["D", "E", 2], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": "C", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт C. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → B → C → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт C..\n2. Оптимальный маршрут: A → B → C → D → E → F.\n3. Суммируем веса дорог: A→B (2) + B→C (2) + C→D (1) + D→E (2) + E→F (2) = 9."}, {"num": 7, "type": "Тип 3. Запрещённый пункт (без B)", "badge": "Без пункта B", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 1], ["A", "C", 4], ["A", "D", 6], ["B", "C", 2], ["B", "E", 3], ["C", "D", 1], ["C", "F", 6], ["D", "E", 2], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": "B", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт B. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → C → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт B (вычёркиваем строку и столбец B в таблице!).\n2. Оптимальный маршрут: A → C → D → E → F.\n3. Суммируем веса дорог: A→C (4) + C→D (1) + D→E (2) + E→F (2) = 9."}, {"num": 8, "type": "Тип 1. Базовый (ловушка прямой дороги)", "badge": "Базовый (A → F)", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "F", 12], ["A", "B", 3], ["B", "C", 2], ["C", "D", 3], ["D", "E", 1], ["E", "F", 2], ["B", "E", 7]], "start": "A", "end": "F", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F.", "ans": "11", "best_path": "A → B → C → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F.\n2. Оптимальный маршрут: A → B → C → D → E → F.\n3. Суммируем веса дорог: A→B (3) + B→C (2) + C→D (3) + D→E (1) + E→F (2) = 11."}, {"num": 9, "type": "Тип 2. Обязательный пункт (через E)", "badge": "Через пункт E", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 4], ["A", "C", 3], ["B", "D", 2], ["C", "D", 2], ["C", "E", 5], ["D", "E", 1], ["D", "F", 4], ["E", "F", 3]], "start": "A", "end": "F", "must_pass": "E", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт E. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → C → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт E..\n2. Оптимальный маршрут: A → C → D → E → F.\n3. Суммируем веса дорог: A→C (3) + C→D (2) + D→E (1) + E→F (3) = 9."}, {"num": 10, "type": "Тип 3. Запрещённый пункт (без E)", "badge": "Без пункта E", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "E", 3], ["B", "C", 3], ["B", "D", 4], ["C", "F", 5], ["D", "E", 1], ["D", "F", 3], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": "E", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт E. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → B → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт E (вычёркиваем строку и столбец E в таблице!).\n2. Оптимальный маршрут: A → B → D → F.\n3. Суммируем веса дорог: A→B (2) + B→D (4) + D→F (3) = 9."}, {"num": 11, "type": "Тип 1. Базовый кратчайший путь", "badge": "Базовый (A → E)", "nodes": ["A", "B", "C", "D", "E"], "edges": [["A", "B", 5], ["A", "C", 2], ["B", "C", 2], ["B", "D", 3], ["C", "D", 4], ["C", "E", 8], ["D", "E", 2]], "start": "A", "end": "E", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и E.", "ans": "8", "best_path": "A → C → D → E", "calc": "1. Строим дерево путей из пункта A в пункт E.\n2. Оптимальный маршрут: A → C → D → E.\n3. Суммируем веса дорог: A→C (2) + C→D (4) + D→E (2) = 8."}, {"num": 12, "type": "Тип 2. Обязательный пункт (через B)", "badge": "Через пункт B", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 4], ["A", "C", 1], ["B", "C", 2], ["B", "D", 5], ["C", "D", 2], ["D", "E", 1], ["D", "F", 4], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": "B", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт B. Каждый пункт можно посетить только один раз.", "ans": "11", "best_path": "A → B → C → D → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт B..\n2. Оптимальный маршрут: A → B → C → D → E → F.\n3. Суммируем веса дорог: A→B (4) + B→C (2) + C→D (2) + D→E (1) + E→F (2) = 11."}, {"num": 13, "type": "Тип 3. Запрещённый пункт (без C)", "badge": "Без пункта C", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 3], ["A", "C", 2], ["B", "D", 4], ["C", "D", 1], ["C", "E", 2], ["D", "F", 5], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": "C", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт C. Каждый пункт можно посетить только один раз.", "ans": "12", "best_path": "A → B → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт C (вычёркиваем строку и столбец C в таблице!).\n2. Оптимальный маршрут: A → B → D → F.\n3. Суммируем веса дорог: A→B (3) + B→D (4) + D→F (5) = 12."}, {"num": 14, "type": "Тип 1. Базовый кратчайший путь", "badge": "Базовый (A → F)", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "C", 6], ["B", "C", 3], ["B", "D", 6], ["C", "E", 2], ["D", "E", 1], ["D", "F", 4], ["E", "F", 3]], "start": "A", "end": "F", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F.", "ans": "10", "best_path": "A → B → C → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F.\n2. Оптимальный маршрут: A → B → C → E → F.\n3. Суммируем веса дорог: A→B (2) + B→C (3) + C→E (2) + E→F (3) = 10."}, {"num": 15, "type": "Тип 2. Обязательный пункт (через D)", "badge": "Через пункт D", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "C", 4], ["B", "D", 4], ["C", "D", 1], ["C", "E", 3], ["D", "F", 5], ["E", "F", 1]], "start": "A", "end": "F", "must_pass": "D", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт D. Каждый пункт можно посетить только один раз.", "ans": "10", "best_path": "A → C → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт D..\n2. Оптимальный маршрут: A → C → D → F.\n3. Суммируем веса дорог: A→C (4) + C→D (1) + D→F (5) = 10."}, {"num": 16, "type": "Тип 3. Запрещённый пункт (без D)", "badge": "Без пункта D", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 3], ["A", "D", 2], ["B", "C", 3], ["B", "E", 5], ["C", "F", 3], ["D", "E", 1], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": "D", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт D. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → B → C → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт D (вычёркиваем строку и столбец D в таблице!).\n2. Оптимальный маршрут: A → B → C → F.\n3. Суммируем веса дорог: A→B (3) + B→C (3) + C→F (3) = 9."}, {"num": 17, "type": "Тип 1. Базовый кратчайший путь", "badge": "Базовый (A → E)", "nodes": ["A", "B", "C", "D", "E"], "edges": [["A", "B", 6], ["A", "C", 3], ["B", "D", 2], ["C", "B", 2], ["C", "D", 5], ["D", "E", 3], ["C", "E", 9]], "start": "A", "end": "E", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и E.", "ans": "10", "best_path": "A → C → B → D → E", "calc": "1. Строим дерево путей из пункта A в пункт E.\n2. Оптимальный маршрут: A → C → B → D → E.\n3. Суммируем веса дорог: A→C (3) + C→B (2) + B→D (2) + D→E (3) = 10."}, {"num": 18, "type": "Тип 2. Обязательный пункт (через C)", "badge": "Через пункт C", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 1], ["A", "D", 4], ["B", "C", 3], ["C", "D", 2], ["C", "E", 4], ["D", "F", 3], ["E", "F", 1]], "start": "A", "end": "F", "must_pass": "C", "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт C. Каждый пункт можно посетить только один раз.", "ans": "9", "best_path": "A → B → C → D → F", "calc": "1. Строим дерево путей из пункта A в пункт F, обязательно проходя через пункт C..\n2. Оптимальный маршрут: A → B → C → D → F.\n3. Суммируем веса дорог: A→B (1) + B→C (3) + C→D (2) + D→F (3) = 9."}, {"num": 19, "type": "Тип 3. Запрещённый пункт (без B)", "badge": "Без пункта B", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 2], ["A", "C", 5], ["B", "D", 2], ["C", "D", 2], ["C", "E", 4], ["D", "F", 4], ["E", "F", 1]], "start": "A", "end": "F", "must_pass": null, "forbid": "B", "q": "Определите длину кратчайшего пути между пунктами A и F, не проходящего через пункт B. Каждый пункт можно посетить только один раз.", "ans": "10", "best_path": "A → C → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F, исключая пункт B (вычёркиваем строку и столбец B в таблице!).\n2. Оптимальный маршрут: A → C → E → F.\n3. Суммируем веса дорог: A→C (5) + C→E (4) + E→F (1) = 10."}, {"num": 20, "type": "Тип 1. Базовый кратчайший путь", "badge": "Базовый (A → F)", "nodes": ["A", "B", "C", "D", "E", "F"], "edges": [["A", "B", 4], ["A", "C", 2], ["B", "D", 3], ["C", "B", 1], ["C", "E", 5], ["D", "E", 1], ["D", "F", 5], ["E", "F", 2]], "start": "A", "end": "F", "must_pass": null, "forbid": null, "q": "Определите длину кратчайшего пути между пунктами A и F.", "ans": "9", "best_path": "A → C → E → F", "calc": "1. Строим дерево путей из пункта A в пункт F.\n2. Оптимальный маршрут: A → C → E → F.\n3. Суммируем веса дорог: A→C (2) + C→E (5) + E→F (2) = 9."}];
+
+let filtered = [...allTasks];
+let idx = 0;
+let answers = {};
+let streak = 0;
+let timerSec = 1200, timerInt = null;
+
+function updateTimer() {
+  const m = Math.floor(timerSec/60), s = timerSec%60;
+  document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function startTimer() { if(!timerInt) timerInt = setInterval(()=>{ if(timerSec>0){timerSec--;updateTimer();}else{clearInterval(timerInt);timerInt=null;} },1000); }
+function pauseTimer() { clearInterval(timerInt); timerInt=null; }
+function resetTimer() { pauseTimer(); timerSec=1200; updateTimer(); }
+
+function saveInfo() {
+  localStorage.setItem('oge_t4_name', document.getElementById('studentName').value);
+  localStorage.setItem('oge_t4_class', document.getElementById('studentClass').value);
+}
+
+function setFilter(f) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (f === 'all') filtered = [...allTasks];
+  else filtered = allTasks.filter(t => t.badge.includes(f));
+  idx = 0;
+  render();
+}
+
+function drawGraphSvg(t) {
+  const svg = document.getElementById('graphSvg');
+  svg.innerHTML = '';
+  const nodes = t.nodes;
+  const n = nodes.length;
+  // Координаты вершин по кругу / эллипсу
+  const cx = 190, cy = 130, rx = 140, ry = 95;
+  const pos = {};
+  nodes.forEach((nd, i) => {
+    const angle = Math.PI + (2 * Math.PI * i) / n;
+    pos[nd] = { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+  });
+
+  // Определяем рёбра кратчайшего пути
+  const pathNodes = t.best_path.split(' → ');
+  const pathEdges = new Set();
+  for (let i = 0; i < pathNodes.length - 1; i++) {
+    pathEdges.add(`${pathNodes[i]}-${pathNodes[i+1]}`);
+    pathEdges.add(`${pathNodes[i+1]}-${pathNodes[i]}`);
+  }
+
+  // Рисуем рёбра
+  t.edges.forEach(([u, v, w]) => {
+    const p1 = pos[u], p2 = pos[v];
+    const isBest = pathEdges.has(`${u}-${v}`);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
+    line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
+    line.setAttribute('stroke', isBest ? '#059669' : '#cbd5e1');
+    line.setAttribute('stroke-width', isBest ? '4' : '2');
+    svg.appendChild(line);
+
+    // Подпись веса
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+    const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    bgRect.setAttribute('x', mx - 10); bgRect.setAttribute('y', my - 9);
+    bgRect.setAttribute('width', '20'); bgRect.setAttribute('height', '18');
+    bgRect.setAttribute('rx', '4');
+    bgRect.setAttribute('fill', isBest ? '#d1fae5' : '#f8fafc');
+    svg.appendChild(bgRect);
+
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', mx); txt.setAttribute('y', my + 4);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('font-size', '12');
+    txt.setAttribute('font-weight', 'bold');
+    txt.setAttribute('fill', isBest ? '#065f46' : '#475569');
+    txt.textContent = w;
+    svg.appendChild(txt);
+  });
+
+  // Рисуем вершины
+  nodes.forEach(nd => {
+    const p = pos[nd];
+    const isStartEnd = (nd === t.start || nd === t.end);
+    const isForbid = (nd === t.forbid);
+    const isMust = (nd === t.must_pass);
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y); circle.setAttribute('r', '16');
+    circle.setAttribute('fill', isForbid ? '#ffe4e6' : (isMust ? '#fef3c7' : (isStartEnd ? '#dbeafe' : '#ffffff')));
+    circle.setAttribute('stroke', isForbid ? '#e11d48' : (isMust ? '#d97706' : '#2563eb'));
+    circle.setAttribute('stroke-width', '2.5');
+    svg.appendChild(circle);
+
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', p.x); label.setAttribute('y', p.y + 5);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('font-size', '14');
+    label.setAttribute('font-weight', '800');
+    label.setAttribute('fill', '#0f172a');
+    label.textContent = nd;
+    svg.appendChild(label);
+  });
+}
+
+function render() {
+  const t = filtered[idx];
+  document.getElementById('taskNum').textContent = `ЗАДАЧА #${t.num} ИЗ ${allTasks.length}`;
+  document.getElementById('taskBadge').textContent = t.badge;
+
+  // Строим таблицу смежности
+  const edgeMap = {};
+  t.edges.forEach(([u, v, w]) => { edgeMap[`${u}-${v}`] = w; edgeMap[`${v}-${u}`] = w; });
+
+  let tblHtml = `<table class="adj-table"><thead><tr><th></th>`;
+  t.nodes.forEach(nd => { tblHtml += `<th>${nd}</th>`; });
+  tblHtml += `</tr></thead><tbody>`;
+  t.nodes.forEach((u, ri) => {
+    tblHtml += `<tr><th>${u}</th>`;
+    t.nodes.forEach((v, ci) => {
+      if (ri === ci) tblHtml += `<td class="diag"></td>`;
+      else {
+        const w = edgeMap[`${u}-${v}`] || '';
+        tblHtml += `<td>${w}</td>`;
+      }
+    });
+    tblHtml += `</tr>`;
+  });
+  tblHtml += `</tbody></table>`;
+  document.getElementById('tableWrap').innerHTML = tblHtml;
+  document.getElementById('questionText').innerHTML =
+    `Между населёнными пунктами <strong>${t.nodes.join(', ')}</strong> построены дороги, протяжённость которых (в километрах) приведена в таблице.<br><br><strong>${t.q}</strong>`;
+
+  const inp = document.getElementById('ansInput');
+  inp.value = answers[t.num] ? answers[t.num].val : '';
+  inp.focus();
+
+  const fb = document.getElementById('fbBox');
+  fb.className = 'feedback'; fb.textContent = '';
+  document.getElementById('solVisual').style.display = 'none';
+
+  const hBtn = document.getElementById('hintBtn');
+  if (answers[t.num]) {
+    hBtn.disabled = false;
+    hBtn.textContent = '💡 Показать граф и разбор';
+    if (answers[t.num].ok) {
+      fb.className = 'feedback show correct';
+      fb.innerHTML = `✔ Верно! Кратчайший путь: <code>${t.ans}</code>`;
+    } else {
+      fb.className = 'feedback show wrong';
+      fb.innerHTML = `❌ Неверно. Нажмите '💡 Показать граф и разбор', чтобы увидеть оптимальный маршрут.`;
+    }
+  } else {
+    hBtn.disabled = true;
+    hBtn.textContent = '🔒 Граф и разбор (после ответа)';
+  }
+
+  // Matrix
+  const mBox = document.getElementById('matrixBox');
+  mBox.innerHTML = '';
+  filtered.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.className = 'm-btn';
+    b.textContent = item.num;
+    if (i === idx) b.classList.add('current');
+    if (answers[item.num]) b.classList.add(answers[item.num].ok ? 'solved' : 'failed');
+    b.onclick = () => { idx = i; render(); };
+    mBox.appendChild(b);
+  });
+
+  // Stats
+  const okCnt = Object.values(answers).filter(a => a.ok).length;
+  const attCnt = Object.keys(answers).length;
+  document.getElementById('stSolved').textContent = `${okCnt} / ${allTasks.length}`;
+  document.getElementById('stStreak').textContent = `${streak} 🔥`;
+  document.getElementById('stAcc').textContent = attCnt ? Math.round((okCnt/attCnt)*100)+'%' : '0%';
+  let mk = '—';
+  if (okCnt >= 18) mk = '«5»';
+  else if (okCnt >= 14) mk = '«4»';
+  else if (okCnt >= 9) mk = '«3»';
+  else if (okCnt > 0) mk = '«2»';
+  document.getElementById('stMark').textContent = mk;
+}
+
+function checkAns() {
+  const t = filtered[idx];
+  const val = document.getElementById('ansInput').value.trim();
+  const fb = document.getElementById('fbBox');
+  if (!val) { fb.className = 'feedback show wrong'; fb.textContent = 'Введите число!'; return; }
+
+  document.getElementById('hintBtn').disabled = false;
+  document.getElementById('hintBtn').textContent = '💡 Показать граф и разбор';
+
+  if (val === t.ans) {
+    if (!answers[t.num] || !answers[t.num].ok) streak++;
+    answers[t.num] = { ok: true, val };
+    fb.className = 'feedback show correct';
+    fb.innerHTML = `🎉 <strong>Верно! (+1 балл ОГЭ)</strong> Длина пути: <code>${t.ans}</code>`;
+  } else {
+    streak = 0;
+    answers[t.num] = { ok: false, val };
+    fb.className = 'feedback show wrong';
+    fb.innerHTML = `🔒 <strong>Ошибка.</strong> Откройте '💡 Показать граф и разбор', чтобы проверить дерево маршрутов.`;
+  }
+  render();
+}
+
+function toggleSol() {
+  const t = filtered[idx];
+  const box = document.getElementById('solVisual');
+  if (box.style.display === 'block') { box.style.display = 'none'; }
+  else {
+    box.style.display = 'block';
+    drawGraphSvg(t);
+    document.getElementById('solText').innerHTML = `<strong>${t.type}</strong><br><br>${t.calc.replace(/\n/g, '<br>')}<br><br><strong>Ответ в бланк: ${t.ans}</strong>`;
+  }
+}
+
+function prevTask() { if (idx > 0) { idx--; render(); } }
+function nextTask() { if (idx < filtered.length - 1) { idx++; render(); } }
+
+function makeReport() {
+  const name = document.getElementById('studentName').value.trim() || 'Без имени';
+  const cls = document.getElementById('studentClass').value.trim() || '—';
+  const okCnt = Object.values(answers).filter(a => a.ok).length;
+  let r = `ОТЧЁТ ПО ЗАДАНИЮ №4 ОГЭ (ГРАФЫ И КРАТЧАЙШИЙ ПУТЬ)\nУченик: ${name} (${cls})\nРешено верно: ${okCnt} из ${allTasks.length}\n------------------------------------\n`;
+  allTasks.forEach(t => {
+    const a = answers[t.num];
+    r += a ? `№${t.num} [${t.badge}]: ${a.ok ? '✔ ВЕРНО' : '❌ ОШИБКА'} | Введено: ${a.val} (Эталон: ${t.ans})\n` : `№${t.num}: — НЕ РЕШАЛОСЬ\n`;
+  });
+  return r;
+}
+
+function showReport() { document.getElementById('repArea').value = makeReport(); document.getElementById('repModal').style.display = 'flex'; }
+function copyRep() { const ta = document.getElementById('repArea'); ta.select(); document.execCommand('copy'); alert('Отчёт скопирован!'); }
+function downloadTxt() {
+  const blob = new Blob([makeReport()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OGE_Task4_Report.txt'; a.click();
+}
+
+document.getElementById('ansInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkAns(); });
+const sn = localStorage.getItem('oge_t4_name'); if (sn) document.getElementById('studentName').value = sn;
+const sc = localStorage.getItem('oge_t4_class'); if (sc) document.getElementById('studentClass').value = sc;
+render();
+</script>
+</body>
+</html>
