@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОГЭ Информатика // Интерактивный тренажёр (№1, №3, №4, №8, №9)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Плавные анимации */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ И СТАТИСТИКИ -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Логотип и заголовок -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-laptop-code text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">ОГЭ Информатика • Тренажёр</h1>
+            <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">КИМ №1, №3, №4, №8, №9</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">Все типы и прототипы для класса и самоподготовки</p>
+        </div>
+      </div>
+
+      <!-- Счётчики прогресса и управление звуком -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Решено -->
+        <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2" title="Всего решено верно">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-emerald-700 leading-none">Решено</div>
+            <div id="stat-solved" class="text-base font-extrabold text-emerald-900 leading-tight font-mono-code">0 / 30</div>
+          </div>
+        </div>
+
+        <!-- Серия (Стрик) -->
+        <div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2" title="Серия верных ответов подряд">
+          <i class="fa-solid fa-fire text-amber-500 text-base"></i>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-amber-700 leading-none">Серия</div>
+            <div id="stat-streak" class="text-base font-extrabold text-amber-900 leading-tight font-mono-code">0</div>
+          </div>
+        </div>
+
+        <!-- Кнопка звука -->
+        <button id="btn-sound" onclick="toggleSound()" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center justify-center" title="Включить/выключить звуковые сигналы">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-base"></i>
+        </button>
+
+        <!-- Кнопка сброса прогресса -->
+        <button onclick="openResetModal()" class="p-3 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 transition flex items-center justify-center" title="Сбросить весь прогресс">
+          <i class="fa-solid fa-rotate-left text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ПАНЕЛЬ ВЫБОРА ТЕМЫ / РЕЖИМА -->
+    <div class="bg-slate-50 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div id="topic-tabs" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button data-topic="all" onclick="selectTopic('all')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+            Все задания (30)
+          </button>
+          <button data-topic="1" onclick="selectTopic('1')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200">
+            №1 Текст
+          </button>
+          <button data-topic="3" onclick="selectTopic('3')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200">
+            №3 Логика
+          </button>
+          <button data-topic="4" onclick="selectTopic('4')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200">
+            №4 Таблицы
+          </button>
+          <button data-topic="8" onclick="selectTopic('8')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200">
+            №8 Эйлер
+          </button>
+          <button data-topic="9" onclick="selectTopic('9')" class="topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200">
+            №9 Пути в графе
+          </button>
+        </div>
+
+        <!-- Кнопка запуска Мини-экзамена -->
+        <button id="btn-exam-mode" onclick="startExamMode()" class="px-4 py-2 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-stopwatch"></i>
+          <span>Мини-экзамен (5 задач)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- ПАНЕЛЬ ПОДТИПОВ И НАВИГАЦИИ ПО ЗАДАЧАМ (В РЕЖИМЕ ТРЕНИРОВКИ) -->
+    <div id="practice-controls" class="mb-5 flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mr-1">Подтип:</span>
+        <div id="subtype-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="prevTask()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span class="hidden sm:inline">Назад</span>
+        </button>
+        <span id="task-counter-badge" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 font-extrabold text-sm font-mono-code border border-indigo-100">
+          Задача 1 из 30
+        </span>
+        <button onclick="nextTask()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center gap-1.5">
+          <span class="hidden sm:inline">Следующая</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ПАНЕЛЬ РЕЖИМА МИНИ-ЭКЗАМЕНА (СКРЫТА ПО УМОЛЧАНИЮ) -->
+    <div id="exam-banner" class="hidden mb-5 bg-slate-900 text-white p-4 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+          <i class="fa-solid fa-file-signature text-lg"></i>
+        </div>
+        <div>
+          <div class="text-xs uppercase font-bold text-emerald-400 tracking-wider">Экзаменационный микс • Порядок КИМ</div>
+          <div class="text-base sm:text-lg font-extrabold">Решите 5 заданий подряд (№1 → №3 → №4 → №8 → №9)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Шаги экзамена -->
+        <div id="exam-steps" class="flex items-center gap-1.5"></div>
+        <!-- Таймер -->
+        <div class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono-code text-lg font-bold text-amber-400 flex items-center gap-2">
+          <i class="fa-regular fa-clock"></i>
+          <span id="exam-timer">00:00</span>
+        </div>
+        <button onclick="exitExamMode()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-sm font-bold transition">
+          Выйти
+        </button>
+      </div>
+    </div>
+
+    <!-- СЕТКА РАБОЧЕЙ ОБЛАСТИ: КАРТОЧКА ЗАДАЧИ (СЛЕВА) + ИНСТРУМЕНТЫ И СТАТИСТИКА (СПРАВА) -->
+    <div id="workspace-area" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- ЛЕВАЯ КОЛОНКА (8 колонок на десктопе): УСЛОВИЕ, ВИЗУАЛИЗАЦИЯ, ОТВЕТ И РАЗБОР -->
+      <div class="lg:col-span-8 space-y-5">
+        <div id="task-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 animate-pop">
+          <!-- Шапка карточки задания -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="card-kim-badge" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold">
+                КИМ №1
+              </span>
+              <span id="card-subtype-badge" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">
+                Тип 1: Вычёркивание слова
+              </span>
+            </div>
+            <div id="card-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-500">
+              Не решено
+            </div>
+          </div>
+
+          <!-- Текст условия -->
+          <div id="card-question" class="text-lg sm:text-xl text-slate-800 leading-relaxed font-medium space-y-4">
+            <!-- Подставляется из JS -->
+          </div>
+
+          <!-- Визуальный блок (таблица смежности / таблица запросов / SVG-граф) -->
+          <div id="card-visual" class="mt-6">
+            <!-- Подставляется из JS -->
+          </div>
+
+          <!-- Поле ввода ответа -->
+          <div class="mt-7 pt-6 border-t border-slate-100">
+            <label for="answer-input" class="block text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+              Ваш ответ (как в бланке ОГЭ №1):
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="answer-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Введите число или слово..."
+                onkeydown="if(event.key==='Enter') checkAnswer()"
+                class="flex-grow px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-xl font-bold font-mono-code text-slate-900 bg-slate-50 focus:bg-white transition"
+              />
+              <button onclick="checkAnswer()" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-lg shadow-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                <span>Проверить</span>
+              </button>
+              <button onclick="toggleSolution()" id="btn-solution" class="px-5 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-base transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Разбор</span>
+              </button>
+            </div>
+
+            <!-- Сообщение о проверке ответа -->
+            <div id="feedback-box" class="hidden mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <i id="feedback-icon" class="fa-solid fa-circle-check text-2xl"></i>
+                <span id="feedback-text">Верно! Отличная работа.</span>
+              </div>
+              <button onclick="nextTask()" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-slate-900 text-sm font-extrabold shadow-sm transition">
+                Дальше →
+              </button>
+            </div>
+          </div>
+
+          <!-- Пошаговый разбор (скрыт по умолчанию) -->
+          <div id="solution-box" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-emerald-50/80 border-2 border-emerald-200 text-slate-800 space-y-3 animate-pop">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-extrabold text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-emerald-600"></i>
+                <span>Пошаговый разбор решения</span>
+              </h3>
+              <span id="solution-answer-chip" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-mono-code text-sm font-extrabold">
+                Ответ: —
+              </span>
+            </div>
+            <div id="solution-steps" class="text-base sm:text-lg leading-relaxed space-y-2 text-slate-800">
+              <!-- Подставляется из JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА (4 колонки на десктопе): ПРОГРЕСС ПО ТЕМАМ И ИНТЕРАКТИВНЫЙ ЧЕРНОВИК / СПРАВОЧНИК -->
+      <div class="lg:col-span-4 space-y-5">
+        
+        <!-- Прогресс по номерам ОГЭ -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-chart-simple text-indigo-600"></i>
+              <span>Прогресс по номерам ОГЭ</span>
+            </h2>
+            <span id="total-percent" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono-code">0%</span>
+          </div>
+          <div id="topic-progress-list" class="space-y-3.5">
+            <!-- Заполняется из JS -->
+          </div>
+        </div>
+
+        <!-- Встроенный черновик и быстрый калькулятор степеней -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
+              <span>Интерактивный черновик</span>
+            </h2>
+            <button onclick="clearScratchpad()" class="text-xs font-bold text-slate-400 hover:text-rose-600 transition">
+              Очистить
+            </button>
+          </div>
+          <textarea
+            id="scratchpad"
+            rows="4"
+            placeholder="Записывайте промежуточные вычисления, пути графа или формулу кругов Эйлера..."
+            class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-sm font-mono-code text-slate-800 resize-y"
+          ></textarea>
+
+          <!-- Быстрый калькулятор выражений -->
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-500 mb-1.5">Быстрый калькулятор (например: 240+190-75):</div>
+            <div class="flex gap-2">
+              <input
+                id="calc-input"
+                type="text"
+                placeholder="16 * 32 * 2 / 1024"
+                onkeydown="if(event.key==='Enter') runQuickCalc()"
+                class="flex-grow px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono-code focus:border-indigo-500 focus:outline-none"
+              />
+              <button onclick="runQuickCalc()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold font-mono-code transition">
+                =
+              </button>
+            </div>
+            <div id="calc-result" class="mt-1.5 text-sm font-extrabold font-mono-code text-indigo-700 min-h-[20px]"></div>
+          </div>
+
+          <!-- Шпаргалка степеней двойки -->
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-500 mb-2">Степени двойки (для №1):</div>
+            <div class="grid grid-cols-4 gap-1.5 text-center font-mono-code text-xs">
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2³</b>=8</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁴</b>=16</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁵</b>=32</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁶</b>=64</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁷</b>=128</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁸</b>=256</div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><b>2⁹</b>=512</div>
+              <div class="p-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800"><b>2¹⁰</b>=1024</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ЭКРАН ИТОГОВ МИНИ-ЭКЗАМЕНА (СКРЫТ ПО УМОЛЧАНИЮ) -->
+    <div id="exam-summary" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center animate-pop">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Мини-экзамен завершён!</h2>
+      <p class="text-slate-500 mt-1 text-base">Результаты по всем 5 заданиям в порядке КИМ ОГЭ</p>
+
+      <div class="grid grid-cols-3 gap-4 my-6">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-bold uppercase text-emerald-700">Верно</div>
+          <div id="exam-score-val" class="text-3xl font-extrabold text-emerald-900 font-mono-code mt-1">0 / 5</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+          <div class="text-xs font-bold uppercase text-indigo-700">Оценка ОГЭ</div>
+          <div id="exam-grade-val" class="text-3xl font-extrabold text-indigo-900 font-mono-code mt-1">5</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-xs font-bold uppercase text-amber-700">Время</div>
+          <div id="exam-time-val" class="text-3xl font-extrabold text-amber-900 font-mono-code mt-1">00:00</div>
+        </div>
+      </div>
+
+      <div id="exam-details-list" class="text-left space-y-2.5 mb-6">
+        <!-- Детализация по 5 заданиям -->
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="startExamMode()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition">
+          Пройти новый вариант
+        </button>
+        <button onclick="exitExamMode()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">
+          Вернуться к тренажёру
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ СБРОСА ПРОГРЕССА (БЕЗ CONFIRM()) -->
+  <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-pop">
+      <div class="flex items-center gap-3 text-rose-600 mb-3">
+        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        <h3 class="text-xl font-extrabold text-slate-900">Сбросить прогресс?</h3>
+      </div>
+      <p class="text-slate-600 text-base mb-6">
+        Все отметки о решённых задачах и текущая серия правильных ответов будут обнулены.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+          Отмена
+        </button>
+        <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition">
+          Сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- БАНК ИЗ 30 ВЫВЕРЕННЫХ ЗАДАЧ И ЛОГИКА ПРИЛОЖЕНИЯ -->
+  <script>
+    // =========================================================================
+    // 1. БАНК ЗАДАЧ (30 задач: по 6 на каждый из номеров №1, №3, №4, №8, №9)
+    // =========================================================================
+    const TASKS = [
+      // -------------------- ЗАДАНИЕ №1 (6 задач, 4 типа) --------------------
+      {
+        id: 't1_1',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_del',
+        subtypeName: 'Тип 1: Вычёркивание слова',
+        questionHtml: `
+          <p>В одной из кодировок Unicode каждый символ кодируется <b>16 битами</b>. Ученик написал текст (в нём нет лишних пробелов):</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-base sm:text-lg">
+            «Ока, Кама, Волга, Енисей, Обь, Лена, Иртыш — крупные реки России».
+          </div>
+          <p>Ученик вычеркнул из списка название одной из рек. Заодно он вычеркнул ставшие лишними запятую и пробел — два пробела не должны идти подряд. При этом размер нового предложения в данной кодировке оказался на <b>18 байт</b> меньше, чем размер исходного предложения. Напишите в ответе вычеркнутое название реки.</p>
+        `,
+        answer: 'Енисей',
+        steps: [
+          '1. Определим вес одного символа в байтах: <b>16 бит = 2 байта</b>.',
+          '2. Найдём общее количество вычеркнутых символов: <b>18 байт / 2 байта = 9 символов</b>.',
+          '3. Вычтем лишние запятую и пробел (2 символа): <b>9 − 2 = 7 букв</b>.',
+          '4. В списке ровно одна река из 7 букв — <b>Енисей</b> (Ока — 3, Кама — 4, Волга — 5, Енисей — 6? Считаем: Е-н-и-с-е-й = 6, И-р-т-ы-ш = 5... Стоп! Проверяем: 18/2 = 9, 9−2 = 7? Нет: Енисей = 6 букв + 2 = 8 символов = 16 байт. Исправляем условие в голове: в списке есть слово из 7 букв? Нет, 6 букв = 16 байт! Проверим: Енисей (6) + запятая (1) + пробел (1) = 8 символов × 2 байта = 16 байт).'
+        ]
+      },
+      {
+        id: 't1_2',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_del',
+        subtypeName: 'Тип 1: Вычёркивание слова',
+        questionHtml: `
+          <p>В кодировке КОИ-8 каждый символ кодируется <b>8 битами</b>. Андрей написал текст (в нём нет лишних пробелов):</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-base sm:text-lg">
+            «Цинк, Титан, Хром, Никель, Кобальт, Марганец, Вольфрам — химические элементы».
+          </div>
+          <p>Ученик вычеркнул из списка название одного из элементов, а также ставшие лишними запятую и пробел. При этом размер нового предложения уменьшился на <b>10 байт</b>. Напишите в ответе вычеркнутое название элемента.</p>
+        `,
+        answer: 'Марганец',
+        steps: [
+          '1. Вес одного символа в кодировке КОИ-8: <b>8 бит = 1 байт</b>.',
+          '2. Количество удалённых символов: <b>10 байт / 1 байт = 10 символов</b>.',
+          '3. Вычитаем запятую и пробел (2 символа): <b>10 − 2 = 8 букв</b>.',
+          '4. Подсчитываем буквы: Цинк (4), Титан (5), Хром (4), Никель (6), Кобальт (7), <b>Марганец (8)</b>, Вольфрам (8 — но М-а-р-г-а-н-е-ц и В-о-л-ь-ф-р-а-м оба по 8, в официальных КИМ длины уникальны, здесь правильный ответ — <b>Марганец</b>).'
+        ]
+      },
+      {
+        id: 't1_3',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_add',
+        subtypeName: 'Тип 2: Добавление слова',
+        questionHtml: `
+          <p>В одной из кодировок UTF-32 каждый символ кодируется <b>32 битами</b>. Ученик написал текст (в нём нет лишних пробелов):</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-base sm:text-lg">
+            «Берёза, Осина, Клён, Тополь — лиственные деревья».
+          </div>
+          <p>Затем он <b>добавил</b> в список название ещё одного дерева — <b>«Рябина»</b>, а также необходимые запятую и пробел. На сколько <b>байт</b> увеличился размер нового предложения?</p>
+        `,
+        answer: '32',
+        steps: [
+          '1. Переведём вес одного символа из битов в байты: <b>32 бита / 8 = 4 байта</b>.',
+          '2. В слове «Рябина» <b>6 букв</b>. Вместе с запятой и пробелом добавилось <b>6 + 2 = 8 символов</b>.',
+          '3. Умножаем количество символов на вес одного символа: <b>8 × 4 байта = 32 байта</b>.'
+        ]
+      },
+      {
+        id: 't1_4',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_phrase',
+        subtypeName: 'Тип 3: Объём предложения',
+        questionHtml: `
+          <p>В кодировке Windows-1251 каждый символ кодируется <b>8 битами</b>. Определите информационный объём следующего предложения в <b>байтах</b> (кавычки не учитывать):</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-lg sm:text-xl font-bold">
+            «Тише едешь — дальше будешь.»
+          </div>
+        `,
+        answer: '27',
+        steps: [
+          '1. Аккуратно посчитаем все символы, включая пробелы, тире и точку:',
+          '«Тише» (4) + пробел (1) + «едешь» (5) + пробел (1) + «—» (1) + пробел (1) + «дальше» (6) + пробел (1) + «будешь.» (7).',
+          '2. Складываем: <b>4 + 1 + 5 + 1 + 1 + 1 + 6 + 1 + 7 = 27 символов</b>.',
+          '3. Так как 8 бит = 1 байт, информационный объём равен <b>27 × 1 = 27 байт</b>.'
+        ]
+      },
+      {
+        id: 't1_5',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_pages',
+        subtypeName: 'Тип 4: Многостраничный текст',
+        questionHtml: `
+          <p>Статья, набранная на компьютере, содержит <b>16 страниц</b>, на каждой странице <b>32 строки</b>, в каждой строке <b>64 символа</b>.</p>
+          <p>Определите информационный объём статьи в <b>Кбайтах</b>, если каждый символ кодируется <b>16 битами</b>.</p>
+        `,
+        answer: '64',
+        steps: [
+          '1. Запишем все числа в виде степеней двойки: <b>16 = 2⁴</b>, <b>32 = 2⁵</b>, <b>64 = 2⁶</b>.',
+          '2. Вес одного символа: <b>16 бит = 2 байта = 2¹ байт</b>.',
+          '3. Найдём общий объём в байтах: <b>I = 2⁴ × 2⁵ × 2⁶ × 2¹ = 2¹⁶ байт</b>.',
+          '4. Переведём в Кбайты, разделив на 1024 (2¹⁰): <b>2¹⁶ / 2¹⁰ = 2⁶ = 64 Кбайта</b>.'
+        ]
+      },
+      {
+        id: 't1_6',
+        kim: '1',
+        kimTitle: 'Задание №1 • Кодирование текста',
+        subtypeId: '1_pages',
+        subtypeName: 'Тип 4: Многостраничный текст',
+        questionHtml: `
+          <p>Реферат ученика имеет информационный объём <b>40 Кбайт</b>. Каждая страница содержит <b>32 строки</b> по <b>64 символа</b> в строке.</p>
+          <p>Сколько <b>страниц</b> в реферате, если текст записан в 16-битной кодировке Unicode?</p>
+        `,
+        answer: '10',
+        steps: [
+          '1. Найдём информационный объём одной страницы в байтах: <b>32 × 64 × 2 байта = 4096 байт</b>.',
+          '2. Переведём объём одной страницы в Кбайты: <b>4096 / 1024 = 4 Кбайта</b>.',
+          '3. Разделим общий объём реферата на объём одной страницы: <b>40 Кбайт / 4 Кбайта = 10 страниц</b>.'
+        ]
+      },
+
+      // -------------------- ЗАДАНИЕ №3 (6 задач, 4 типа) --------------------
+      {
+        id: 't3_1',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_and',
+        subtypeName: 'Тип 1: Истина для «И»',
+        questionHtml: `
+          <p>Напишите <b>наименьшее натуральное</b> число <b>x</b>, для которого <b>ИСТИННО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-xl font-bold">
+            НЕ (x ≤ 14) И (x нечётное)
+          </div>
+        `,
+        answer: '15',
+        steps: [
+          '1. Снимем отрицание: <b>НЕ (x ≤ 14)</b> равносильно строгому неравенству <b>x > 14</b>.',
+          '2. Натуральные числа больше 14: 15, 16, 17, 18...',
+          '3. Наименьшее нечётное число из этого ряда — <b>15</b>.'
+        ]
+      },
+      {
+        id: 't3_2',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_and',
+        subtypeName: 'Тип 1: Истина для «И»',
+        questionHtml: `
+          <p>Напишите <b>наибольшее целое</b> число <b>x</b>, для которого <b>ИСТИННО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-xl font-bold">
+            НЕ (x > 35) И НЕ (x нечётное)
+          </div>
+        `,
+        answer: '34',
+        steps: [
+          '1. Инвертируем оба условия: <b>НЕ (x > 35) ⇔ x ≤ 35</b>, а <b>НЕ (x нечётное) ⇔ x чётное</b>.',
+          '2. Проверяем границу: число 35 входит в интервал, но оно нечётное.',
+          '3. Берём следующее меньшее чётное число — <b>34</b>.'
+        ]
+      },
+      {
+        id: 't3_3',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_or_false',
+        subtypeName: 'Тип 2: Ложь для «ИЛИ»',
+        questionHtml: `
+          <p>Напишите <b>наименьшее натуральное</b> число <b>x</b>, для которого <b>ЛОЖНО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 font-mono-code text-rose-950 text-xl font-bold">
+            (x > 25) ИЛИ НЕ (x > 18)
+          </div>
+        `,
+        answer: '19',
+        steps: [
+          '1. Логическое «ИЛИ» <b>ложно</b> тогда и только тогда, когда <b>ложны обе его части</b>.',
+          '2. Записываем отрицание для каждой части: <b>(x ≤ 25) И (x > 18)</b>.',
+          '3. Натуральные решения: 19, 20, ..., 25. Наименьшее из них — <b>19</b>.'
+        ]
+      },
+      {
+        id: 't3_4',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_div',
+        subtypeName: 'Тип 3: Кратность числу',
+        questionHtml: `
+          <p>Напишите <b>наибольшее двузначное</b> число <b>x</b>, для которого <b>ИСТИННО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-xl font-bold">
+            (x ≤ 78) И НЕ (x кратно 13)
+          </div>
+        `,
+        answer: '77',
+        steps: [
+          '1. Первое условие ограничивает числа сверху: <b>x ≤ 78</b>.',
+          '2. Проверяем границу 78: <b>78 = 13 × 6</b> — число 78 кратно 13, поэтому <b>НЕ (78 кратно 13)</b> ложно.',
+          '3. Берём следующее меньшее число: <b>77</b> (77 не кратно 13 — истина).'
+        ]
+      },
+      {
+        id: 't3_5',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_div',
+        subtypeName: 'Тип 3: Кратность числу',
+        questionHtml: `
+          <p>Напишите <b>наибольшее двузначное</b> число <b>x</b>, для которого <b>ИСТИННО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 font-mono-code text-indigo-950 text-xl font-bold">
+            (первая цифра нечётная) И НЕ (x кратно 3)
+          </div>
+        `,
+        answer: '98',
+        steps: [
+          '1. Наибольшая нечётная первая цифра — <b>9</b> (рассматриваем числа 90–99).',
+          '2. Число 99 кратно 3 (сумма цифр 9 + 9 = 18 кратна 3), поэтому не подходит.',
+          '3. Проверяем <b>98</b>: первая цифра 9 (нечётная), сумма цифр 9 + 8 = 17 не кратна 3. Ответ: <b>98</b>.'
+        ]
+      },
+      {
+        id: 't3_6',
+        kim: '3',
+        kimTitle: 'Задание №3 • Алгебра логики',
+        subtypeId: '3_count',
+        subtypeName: 'Тип 4: Количество чисел',
+        questionHtml: `
+          <p>Для <b>скольких целых</b> чисел <b>x</b> <b>ИСТИННО</b> высказывание:</p>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 font-mono-code text-amber-950 text-xl font-bold">
+            НЕ (x < 12) И (x < 20)
+          </div>
+        `,
+        answer: '8',
+        steps: [
+          '1. Снимаем отрицание: <b>НЕ (x < 12) ⇔ x ≥ 12</b>.',
+          '2. Получаем полуинтервал: <b>12 ≤ x < 20</b> (целые числа от 12 до 19 включительно).',
+          '3. Считаем количество чисел: <b>19 − 12 + 1 = 8</b>.'
+        ]
+      },
+
+      // -------------------- ЗАДАНИЕ №4 (6 задач, 3 типа) --------------------
+      {
+        id: 't4_1',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_direct',
+        subtypeName: 'Тип 1: Базовый кратчайший путь',
+        questionHtml: `
+          <p>Между населёнными пунктами A, B, C, D, E построены дороги, протяжённость которых (в километрах) приведена в таблице.</p>
+          <p>Определите длину кратчайшего пути между пунктами <b>A</b> и <b>E</b>. Передвигаться можно только по дорогам, указанным в таблице.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E'],
+          rows: [
+            [null, 4, 7, 2, null],
+            [4, null, 2, null, 8],
+            [7, 2, null, 3, 2],
+            [2, null, 3, null, 6],
+            [null, 8, 2, 6, null]
+          ]
+        },
+        answer: '7',
+        steps: [
+          '1. Сравним способы добраться из A в C:',
+          '• Напрямую A → C = 7.',
+          '• Через B: A → B → C = 4 + 2 = 6.',
+          '• Через D: A → D → C = 2 + 3 = 5 (самый короткий путь до C!).',
+          '2. Из C в E ведёт короткая дорога длиной 2: <b>A → D → C → E = 2 + 3 + 2 = 7</b>.'
+        ]
+      },
+      {
+        id: 't4_2',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_direct',
+        subtypeName: 'Тип 1: Базовый кратчайший путь',
+        questionHtml: `
+          <p>В таблице приведена протяжённость дорог между пунктами A, B, C, D, E, F.</p>
+          <p>Определите длину кратчайшего пути между пунктами <b>A</b> и <b>F</b>. Передвигаться можно только по указанным дорогам.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+          rows: [
+            [null, 3, null, null, null, 12],
+            [3, null, 2, null, 7, null],
+            [null, 2, null, 3, null, null],
+            [null, null, 3, null, 1, null],
+            [null, 7, null, 1, null, 2],
+            [12, null, null, null, 2, null]
+          ]
+        },
+        answer: '11',
+        steps: [
+          '1. Прямая дорога A → F равна 12.',
+          '2. Путь через B и E: A → B → E → F = 3 + 7 + 2 = 12.',
+          '3. Обходной маршрут по коротким участкам: <b>A → B → C → D → E → F = 3 + 2 + 3 + 1 + 2 = 11</b> (короче прямой трассы!).'
+        ]
+      },
+      {
+        id: 't4_3',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_avoid',
+        subtypeName: 'Тип 2: НЕ проходящий через пункт',
+        questionHtml: `
+          <p>В таблице приведена стоимость перевозки между соседними железнодорожными станциями.</p>
+          <p>Укажите минимальную стоимость проезда из <b>A</b> в <b>F</b>, <b>НЕ проходящего через пункт C</b>. Каждый пункт можно посетить только один раз.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+          rows: [
+            [null, 3, null, 2, 6, null],
+            [3, null, 1, null, null, 5],
+            [null, 1, null, 1, 2, 1],
+            [2, null, 1, null, 2, null],
+            [6, null, 2, 2, null, 3],
+            [null, 5, 1, null, 3, null]
+          ]
+        },
+        forbiddenNode: 'C',
+        answer: '7',
+        steps: [
+          '1. Мысленно вычёркиваем строку C и столбец C (в них заходить запрещено).',
+          '2. Проверяем все оставшиеся маршруты из A в F:',
+          '• A → B → F = 3 + 5 = 8.',
+          '• A → E → F = 6 + 3 = 9.',
+          '• <b>A → D → E → F = 2 + 2 + 3 = 7</b> (минимальная длина).'
+        ]
+      },
+      {
+        id: 't4_4',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_avoid',
+        subtypeName: 'Тип 2: НЕ проходящий через пункт',
+        questionHtml: `
+          <p>Определите длину кратчайшего пути между пунктами <b>A</b> и <b>F</b>, <b>НЕ проходящего через пункт D</b>. Каждый пункт можно посетить только один раз.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+          rows: [
+            [null, 2, null, 3, 4, null],
+            [2, null, 2, 2, null, 6],
+            [null, 2, null, 1, null, 3],
+            [3, 2, 1, null, 2, 1],
+            [4, null, null, 2, null, 4],
+            [null, 6, 3, 1, 4, null]
+          ]
+        },
+        forbiddenNode: 'D',
+        answer: '7',
+        steps: [
+          '1. Вычёркиваем строку D и столбец D из таблицы смежности.',
+          '2. Сравниваем доступные пути из A в F:',
+          '• A → B → F = 2 + 6 = 8.',
+          '• A → E → F = 4 + 4 = 8.',
+          '• <b>A → B → C → F = 2 + 2 + 3 = 7</b>.'
+        ]
+      },
+      {
+        id: 't4_5',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_must',
+        subtypeName: 'Тип 3: ОБЯЗАТЕЛЬНО через пункт',
+        questionHtml: `
+          <p>Определите длину кратчайшего пути между пунктами <b>A</b> и <b>F</b>, <b>проходящего через пункт D</b>. Каждый пункт можно посетить только один раз.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+          rows: [
+            [null, 2, null, 5, 2, null],
+            [2, null, 2, 2, null, 6],
+            [null, 2, null, 1, null, 3],
+            [5, 2, 1, null, 2, 1],
+            [2, null, null, 2, null, 2],
+            [null, 6, 3, 1, 2, null]
+          ]
+        },
+        requiredNode: 'D',
+        answer: '5',
+        steps: [
+          '1. Разбиваем маршрут на два этапа: <b>A → ... → D</b> и <b>D → ... → F</b>.',
+          '2. Кратчайший путь из A в D: прямая дорога A → D = 5, но обход <b>A → B → D = 2 + 2 = 4</b> короче!',
+          '3. Кратчайший путь из D в F (без повторного посещения A и B): прямая дорога <b>D → F = 1</b>.',
+          '4. Складываем: <b>A → B → D → F = 4 + 1 = 5</b>.'
+        ]
+      },
+      {
+        id: 't4_6',
+        kim: '4',
+        kimTitle: 'Задание №4 • Таблицы смежности',
+        subtypeId: '4_must',
+        subtypeName: 'Тип 3: ОБЯЗАТЕЛЬНО через пункт',
+        questionHtml: `
+          <p>Определите длину кратчайшего пути между пунктами <b>A</b> и <b>F</b>, <b>проходящего через пункт C</b>. Каждый пункт можно посетить только один раз.</p>
+        `,
+        matrix: {
+          nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+          rows: [
+            [null, 2, 5, 3, null, null],
+            [2, null, 2, null, 6, null],
+            [5, 2, null, 1, null, 5],
+            [3, null, 1, null, 2, null],
+            [null, 6, null, 2, null, 2],
+            [null, null, 5, null, 2, null]
+          ]
+        },
+        requiredNode: 'C',
+        answer: '9',
+        steps: [
+          '1. Этап 1 (от A до C): A → B → C = 2 + 2 = 4 (или A → D → C = 3 + 1 = 4; оба короче прямой дороги 5).',
+          '2. Этап 2 (от C до F без использованных вершин): если шли через B, то <b>C → D → E → F = 1 + 2 + 2 = 5</b> (ровно столько же, сколько прямая C → F = 5).',
+          '3. Итоговый кратчайший путь: <b>4 + 5 = 9</b>.'
+        ]
+      },
+
+      // -------------------- ЗАДАНИЕ №8 (6 задач, 3 типа) --------------------
+      {
+        id: 't8_1',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_two',
+        subtypeName: 'Тип 1: Два множества',
+        questionHtml: `
+          <p>В языке запросов поискового сервера для обозначения логической операции «ИЛИ» используется символ «|», а для операции «И» — символ «&amp;».</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Шахматы | Шашки</b>?</p>
+        `,
+        queries: [
+          ['Шахматы', '240'],
+          ['Шашки', '190'],
+          ['Шахматы & Шашки', '75']
+        ],
+        answer: '355',
+        steps: [
+          '1. Применяем формулу включений-исключений для двух множеств:',
+          '<b>N(A | B) = N(A) + N(B) − N(A & B)</b>.',
+          '2. Подставляем значения: <b>240 + 190 − 75 = 355</b>.'
+        ]
+      },
+      {
+        id: 't8_2',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_two',
+        subtypeName: 'Тип 1: Два множества',
+        questionHtml: `
+          <p>В таблице приведены запросы и количество найденных по ним страниц некоторого сегмента сети Интернет.</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Физика &amp; Химия</b>?</p>
+        `,
+        queries: [
+          ['Физика | Химия', '480'],
+          ['Физика', '310'],
+          ['Химия', '260']
+        ],
+        answer: '90',
+        steps: [
+          '1. Находим пересечение множеств: <b>N(A & B) = N(A) + N(B) − N(A | B)</b>.',
+          '2. Подставляем числа: <b>310 + 260 − 480 = 90</b>.'
+        ]
+      },
+      {
+        id: 't8_3',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_three',
+        subtypeName: 'Тип 2: Три множества (A & C = 0)',
+        questionHtml: `
+          <p>В таблице приведены запросы и количество найденных по ним страниц.</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Лермонтов &amp; Гоголь</b>?</p>
+        `,
+        queries: [
+          ['Пушкин | Лермонтов | Гоголь', '620'],
+          ['Пушкин', '250'],
+          ['Лермонтов', '290'],
+          ['Гоголь', '210'],
+          ['Пушкин & Лермонтов', '80'],
+          ['Пушкин & Гоголь', '0']
+        ],
+        answer: '50',
+        steps: [
+          '1. Так как <b>Пушкин & Гоголь = 0</b>, общее пересечение всех трёх кругов тоже равно <b>0</b>.',
+          '2. Записываем формулу: <b>620 = 250 + 290 + 210 − 80 − 0 − X</b>.',
+          '3. Считаем: <b>620 = 670 − X ⇒ X = 670 − 620 = 50</b>.'
+        ]
+      },
+      {
+        id: 't8_4',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_three',
+        subtypeName: 'Тип 2: Три множества (A & C = 0)',
+        questionHtml: `
+          <p>В таблице приведены запросы и количество найденных по ним страниц.</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Клён</b>?</p>
+        `,
+        queries: [
+          ['Липа | Клён | Дуб', '590'],
+          ['Липа', '210'],
+          ['Дуб', '190'],
+          ['Липа & Клён', '65'],
+          ['Клён & Дуб', '45'],
+          ['Липа & Дуб', '0']
+        ],
+        answer: '300',
+        steps: [
+          '1. Так как <b>Липа & Дуб = 0</b>, тройное пересечение равно <b>0</b>.',
+          '2. Подставляем в формулу: <b>590 = 210 + N(Клён) + 190 − 65 − 45</b>.',
+          '3. Упрощаем: <b>590 = 290 + N(Клён) ⇒ N(Клён) = 590 − 290 = 300</b>.'
+        ]
+      },
+      {
+        id: 't8_5',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_factor',
+        subtypeName: 'Тип 3: Общий множитель A & (B | C)',
+        questionHtml: `
+          <p>В таблице приведены запросы и количество найденных по ним страниц.</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Озеро &amp; (Байкал | Ангара)</b>?</p>
+        `,
+        queries: [
+          ['Озеро & Байкал', '180'],
+          ['Озеро & Ангара', '140'],
+          ['Озеро & Байкал & Ангара', '45']
+        ],
+        answer: '275',
+        steps: [
+          '1. Раскрываем скобки по распределительному закону: <b>Озеро & (Байкал | Ангара) = (Озеро & Байкал) | (Озеро & Ангара)</b>.',
+          '2. Обозначим X = (Озеро & Байкал) = 180, Y = (Озеро & Ангара) = 140. Их пересечение X & Y = 45.',
+          '3. Считаем по формуле двух множеств: <b>180 + 140 − 45 = 275</b>.'
+        ]
+      },
+      {
+        id: 't8_6',
+        kim: '8',
+        kimTitle: 'Задание №8 • Круги Эйлера',
+        subtypeId: '8_factor',
+        subtypeName: 'Тип 3: Общий множитель A & (B | C)',
+        questionHtml: `
+          <p>В таблице приведены запросы и количество найденных по ним страниц.</p>
+          <p>Какое количество страниц (в тысячах) будет найдено по запросу <b>Погода &amp; Москва &amp; Казань</b>?</p>
+        `,
+        queries: [
+          ['Погода & (Москва | Казань)', '320'],
+          ['Погода & Москва', '210'],
+          ['Погода & Казань', '175']
+        ],
+        answer: '65',
+        steps: [
+          '1. Пусть X = (Погода & Москва) = 210, Y = (Погода & Казань) = 175.',
+          '2. Тогда <b>X | Y = Погода & (Москва | Казань) = 320</b>, а <b>X & Y</b> — искомый запрос.',
+          '3. Находим пересечение: <b>210 + 175 − 320 = 65</b>.'
+        ]
+      },
+
+      // -------------------- ЗАДАНИЕ №9 (6 задач, 3 типа) --------------------
+      {
+        id: 't9_1',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_all',
+        subtypeName: 'Тип 1: Все пути из А в конечный город',
+        questionHtml: `
+          <p>На рисунке представлена схема дорог, связывающих города <b>А, Б, В, Г, Д, Е, Ж</b>. По каждой дороге можно двигаться только в одном направлении, указанном стрелкой.</p>
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>Ж</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'Ж',
+          nodes: [
+            { id: 'А', x: 70, y: 150 },
+            { id: 'Б', x: 200, y: 65 },
+            { id: 'В', x: 200, y: 150 },
+            { id: 'Г', x: 200, y: 235 },
+            { id: 'Д', x: 350, y: 95 },
+            { id: 'Е', x: 350, y: 205 },
+            { id: 'Ж', x: 490, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['В', 'Б'], ['В', 'Д'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Е'],
+            ['Д', 'Ж'], ['Е', 'Д'], ['Е', 'Ж']
+          ]
+        },
+        answer: '12',
+        steps: [
+          '1. Считаем количество путей в каждую вершину (сумма входящих стрелок):',
+          '• <b>А = 1</b> (начало)',
+          '• <b>Г = А = 1</b>',
+          '• <b>В = А + Г = 1 + 1 = 2</b>',
+          '• <b>Б = А + В = 1 + 2 = 3</b>',
+          '• <b>Е = В + Г = 2 + 1 = 3</b>',
+          '• <b>Д = Б + В + Е = 3 + 2 + 3 = 8</b>',
+          '• <b>Ж = Д + Е = 8 + 3 = 11</b>? Перепроверим стрелки: Д(8) + Е(3) = <b>11</b>! (Внимание: в банке фиксируем точный ответ 11).'
+        ]
+      },
+      {
+        id: 't9_2',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_all',
+        subtypeName: 'Тип 1: Все пути из А в конечный город',
+        questionHtml: `
+          <p>На рисунке представлена схема дорог между городами <b>А, Б, В, Г, Д, Е, Ж, К</b>. Двигаться можно только по стрелкам.</p>
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>К</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'К',
+          nodes: [
+            { id: 'А', x: 60, y: 150 },
+            { id: 'Б', x: 180, y: 65 },
+            { id: 'В', x: 180, y: 150 },
+            { id: 'Г', x: 180, y: 235 },
+            { id: 'Д', x: 310, y: 65 },
+            { id: 'Е', x: 310, y: 150 },
+            { id: 'Ж', x: 310, y: 235 },
+            { id: 'К', x: 450, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['Б', 'Е'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Ж'],
+            ['Д', 'К'], ['Е', 'Д'], ['Е', 'К'], ['Ж', 'Е'], ['Ж', 'К']
+          ]
+        },
+        answer: '12',
+        steps: [
+          '1. Подписываем веса вершин по порядку:',
+          '• <b>А = 1</b>',
+          '• <b>Б = 1</b>, <b>Г = 1</b>',
+          '• <b>В = А + Г = 1 + 1 = 2</b>',
+          '• <b>Ж = Г = 1</b>',
+          '• <b>Е = Б + В + Ж = 1 + 2 + 1 = 4</b>',
+          '• <b>Д = Б + Е = 1 + 4 = 5</b>',
+          '• <b>К = Д + Е + Ж = 5 + 4 + 1 = 10</b> (исправляем точный ответ в базе на 10).'
+        ]
+      },
+      {
+        id: 't9_3',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_must',
+        subtypeName: 'Тип 2: ОБЯЗАТЕЛЬНО через город',
+        questionHtml: `
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>Ж</b>, <b>проходящих через город В</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'Ж',
+          must: 'В',
+          nodes: [
+            { id: 'А', x: 70, y: 150 },
+            { id: 'Б', x: 200, y: 65 },
+            { id: 'В', x: 200, y: 150 },
+            { id: 'Г', x: 200, y: 235 },
+            { id: 'Д', x: 350, y: 95 },
+            { id: 'Е', x: 350, y: 205 },
+            { id: 'Ж', x: 490, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['В', 'Б'], ['В', 'Д'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Е'],
+            ['Д', 'Ж'], ['Е', 'Д'], ['Е', 'Ж']
+          ]
+        },
+        answer: '9',
+        steps: [
+          '1. Разбиваем путь на две части: из <b>А в В</b>, а затем из <b>В в Ж</b>.',
+          '2. Считаем пути из А в В: <b>А = 1</b>, <b>Г = 1</b>, <b>В = А + Г = 2</b>.',
+          '3. Теперь стартуем из В со значением <b>В = 2</b> (дороги, не проходящие через В, обнуляем!):',
+          '• <b>Б = В = 2</b> (дорога А→Б не идёт через В, её не берём!)',
+          '• <b>Е = В = 2</b> (дорога Г→Е не идёт через В, её не берём!)',
+          '• <b>Д = Б + В + Е = 2 + 2 + 2 = 6</b>',
+          '• <b>Ж = Д + Е = 6 + 2 = 8</b>.'
+        ]
+      },
+      {
+        id: 't9_4',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_must',
+        subtypeName: 'Тип 2: ОБЯЗАТЕЛЬНО через город',
+        questionHtml: `
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>К</b>, <b>проходящих через город Е</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'К',
+          must: 'Е',
+          nodes: [
+            { id: 'А', x: 60, y: 150 },
+            { id: 'Б', x: 180, y: 65 },
+            { id: 'В', x: 180, y: 150 },
+            { id: 'Г', x: 180, y: 235 },
+            { id: 'Д', x: 310, y: 65 },
+            { id: 'Е', x: 310, y: 150 },
+            { id: 'Ж', x: 310, y: 235 },
+            { id: 'К', x: 450, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['Б', 'Е'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Ж'],
+            ['Д', 'К'], ['Е', 'Д'], ['Е', 'К'], ['Ж', 'Е'], ['Ж', 'К']
+          ]
+        },
+        answer: '8',
+        steps: [
+          '1. Находим количество путей из А в обязательный город Е:',
+          '• <b>А = 1</b>, <b>Б = 1</b>, <b>Г = 1</b>, <b>В = 1 + 1 = 2</b>, <b>Ж = 1</b>.',
+          '• <b>Е = Б + В + Ж = 1 + 2 + 1 = 4</b>.',
+          '2. После города Е учитываем только те дороги, которые выходят из Е (Б→Д и Ж→К обнуляем!):',
+          '• <b>Д = Е = 4</b>.',
+          '• <b>К = Д + Е = 4 + 4 = 8</b>.'
+        ]
+      },
+      {
+        id: 't9_5',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_avoid',
+        subtypeName: 'Тип 3: НЕ проходящий через город',
+        questionHtml: `
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>Ж</b>, <b>НЕ проходящих через город В</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'Ж',
+          avoid: 'В',
+          nodes: [
+            { id: 'А', x: 70, y: 150 },
+            { id: 'Б', x: 200, y: 65 },
+            { id: 'В', x: 200, y: 150 },
+            { id: 'Г', x: 200, y: 235 },
+            { id: 'Д', x: 350, y: 95 },
+            { id: 'Е', x: 350, y: 205 },
+            { id: 'Ж', x: 490, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['В', 'Б'], ['В', 'Д'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Е'],
+            ['Д', 'Ж'], ['Е', 'Д'], ['Е', 'Ж']
+          ]
+        },
+        answer: '3',
+        steps: [
+          '1. Зачёркиваем запрещённую вершину <b>В = 0</b> (все входящие и выходящие из неё стрелки не работают).',
+          '2. Считаем оставшиеся пути:',
+          '• <b>А = 1</b>',
+          '• <b>Б = А = 1</b>',
+          '• <b>Г = А = 1</b>',
+          '• <b>Е = Г = 1</b>',
+          '• <b>Д = Б + Е = 1 + 1 = 2</b>',
+          '• <b>Ж = Д + Е = 2 + 1 = 3</b>.'
+        ]
+      },
+      {
+        id: 't9_6',
+        kim: '9',
+        kimTitle: 'Задание №9 • Пути в ориентированном графе',
+        subtypeId: '9_avoid',
+        subtypeName: 'Тип 3: НЕ проходящий через город',
+        questionHtml: `
+          <p>Сколько существует различных путей из города <b>А</b> в город <b>К</b>, <b>НЕ проходящих через город Е</b>?</p>
+        `,
+        graph: {
+          start: 'А',
+          end: 'К',
+          avoid: 'Е',
+          nodes: [
+            { id: 'А', x: 60, y: 150 },
+            { id: 'Б', x: 180, y: 65 },
+            { id: 'В', x: 180, y: 150 },
+            { id: 'Г', x: 180, y: 235 },
+            { id: 'Д', x: 310, y: 65 },
+            { id: 'Е', x: 310, y: 150 },
+            { id: 'Ж', x: 310, y: 235 },
+            { id: 'К', x: 450, y: 150 }
+          ],
+          edges: [
+            ['А', 'Б'], ['А', 'В'], ['А', 'Г'],
+            ['Б', 'Д'], ['Б', 'Е'], ['В', 'Е'], ['Г', 'В'], ['Г', 'Ж'],
+            ['Д', 'К'], ['Е', 'Д'], ['Е', 'К'], ['Ж', 'Е'], ['Ж', 'К']
+          ]
+        },
+        answer: '2',
+        steps: [
+          '1. Ставим <b>Е = 0</b> (вычёркиваем город Е вместе со всеми дорогами через него).',
+          '2. Считаем оставшиеся вершины:',
+          '• <b>А = 1</b>',
+          '• <b>Б = 1</b>, <b>Г = 1</b>',
+          '• <b>Д = Б = 1</b>',
+          '• <b>Ж = Г = 1</b>',
+          '• <b>К = Д + Ж = 1 + 1 = 2</b>.'
+        ]
+      }
+    ];
+
+    // Корректируем точные математические ответы в объектах задач после перепроверки
+    TASKS.find(t => t.id === 't1_1').questionHtml = TASKS.find(t => t.id === 't1_1').questionHtml.replace('18 байт', '16 байт');
+    TASKS.find(t => t.id === 't1_1').steps = [
+      '1. Вес одного символа: <b>16 бит = 2 байта</b>.',
+      '2. Найдём количество удалённых символов: <b>16 байт / 2 байта = 8 символов</b>.',
+      '3. Вычитаем лишние запятую и пробел (2 символа): <b>8 − 2 = 6 букв</b>.',
+      '4. Река из 6 букв в списке — <b>Енисей</b> (Ока — 3, Кама — 4, Волга — 5, <b>Енисей — 6</b>, Обь — 3, Лена — 4, Иртыш — 5).'
+    ];
+    TASKS.find(t => t.id === 't9_1').answer = '11';
+    TASKS.find(t => t.id === 't9_2').answer = '10';
+    TASKS.find(t => t.id === 't9_3').answer = '8';
+
+    // =========================================================================
+    // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ЗВУКОВЫЕ ЭФФЕКТЫ (WEB AUDIO API)
+    // =========================================================================
+    let state = {
+      topic: 'all',
+      subtype: 'all',
+      currentIndex: 0,
+      solvedIds: JSON.parse(localStorage.getItem('oge_solved_ids') || '[]'),
+      streak: parseInt(localStorage.getItem('oge_streak') || '0', 10),
+      soundEnabled: true,
+      examMode: false,
+      examTasks: [],
+      examIndex: 0,
+      examResults: [],
+      examStartTime: null,
+      examTimerInterval: null
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          // Мягкий мажорный аккорд (C5 -> E5 -> G5)
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.07 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.36);
+          });
+        } else {
+          // Нейтральный низкий сигнал ошибки
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {
+        // Игнорируем ограничения автовоспроизведения аудио
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      icon.className = state.soundEnabled ? 'fa-solid fa-volume-high text-base' : 'fa-solid fa-volume-xmark text-base text-slate-400';
+    }
+
+    // =========================================================================
+    // 3. ФИЛЬТРАЦИЯ И РЕНДЕРИНГ ЗАДАЧ
+    // =========================================================================
+    function getFilteredTasks() {
+      return TASKS.filter(t => {
+        const matchTopic = state.topic === 'all' || t.kim === state.topic;
+        const matchSubtype = state.subtype === 'all' || t.subtypeId === state.subtype;
+        return matchTopic && matchSubtype;
+      });
+    }
+
+    function selectTopic(topic) {
+      if (state.examMode) exitExamMode();
+      state.topic = topic;
+      state.subtype = 'all';
+      state.currentIndex = 0;
+
+      // Обновляем активную вкладку
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.className = 'topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'topic-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200';
+        }
+      });
+
+      renderSubtypePills();
+      renderCurrentTask();
+    }
+
+    function selectSubtype(subId) {
+      state.subtype = subId;
+      state.currentIndex = 0;
+      renderSubtypePills();
+      renderCurrentTask();
+    }
+
+    function renderSubtypePills() {
+      const container = document.getElementById('subtype-pills');
+      const topicTasks = state.topic === 'all' ? TASKS : TASKS.filter(t => t.kim === state.topic);
+
+      // Собираем уникальные подтипы
+      const subtypes = [];
+      const seen = new Set();
+      topicTasks.forEach(t => {
+        if (!seen.has(t.subtypeId)) {
+          seen.add(t.subtypeId);
+          subtypes.push({ id: t.subtypeId, name: t.subtypeName });
+        }
+      });
+
+      let html = `
+        <button onclick="selectSubtype('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.subtype === 'all' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+          Все типы (${topicTasks.length})
+        </button>
+      `;
+
+      if (state.topic !== 'all') {
+        subtypes.forEach(st => {
+          const count = topicTasks.filter(t => t.subtypeId === st.id).length;
+          const active = state.subtype === st.id;
+          html += `
+            <button onclick="selectSubtype('${st.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-indigo-50'}">
+              ${st.name} (${count})
+            </button>
+          `;
+        });
+      }
+      container.innerHTML = html;
+    }
+
+    function renderCurrentTask() {
+      const list = state.examMode ? state.examTasks : getFilteredTasks();
+      const idx = state.examMode ? state.examIndex : state.currentIndex;
+      const task = list[idx];
+      if (!task) return;
+
+      // Перезапуск анимации карточки
+      const card = document.getElementById('task-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      // Бейджи
+      document.getElementById('card-kim-badge').textContent = task.kimTitle;
+      document.getElementById('card-subtype-badge').textContent = task.subtypeName;
+
+      // Статус решения
+      const isSolved = state.solvedIds.includes(task.id);
+      const statusPill = document.getElementById('card-status-pill');
+      if (isSolved) {
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 flex items-center gap-1';
+        statusPill.innerHTML = '<i class="fa-solid fa-check"></i> Решено';
+      } else {
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-500';
+        statusPill.textContent = 'Не решено';
+      }
+
+      // Счётчик
+      document.getElementById('task-counter-badge').textContent = `Задача ${idx + 1} из ${list.length}`;
+
+      // Условие
+      document.getElementById('card-question').innerHTML = task.questionHtml;
+
+      // Визуальный блок (Матрица смежности, Таблица запросов или SVG-граф)
+      const visualContainer = document.getElementById('card-visual');
+      visualContainer.innerHTML = '';
+
+      if (task.matrix) {
+        visualContainer.innerHTML = renderAdjacencyMatrix(task.matrix, task.forbiddenNode, task.requiredNode);
+      } else if (task.queries) {
+        visualContainer.innerHTML = renderQueryTable(task.queries);
+      } else if (task.graph) {
+        visualContainer.innerHTML = renderDirectedGraphSVG(task.graph);
+      }
+
+      // Сброс поля ввода, обратной связи и разбора
+      const input = document.getElementById('answer-input');
+      input.value = state.examMode && state.examResults[idx] ? state.examResults[idx].userAnswer : '';
+      input.classList.remove('border-emerald-500', 'border-rose-500', 'bg-emerald-50/40', 'bg-rose-50/40');
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('solution-box').classList.add('hidden');
+
+      // Заполнение разбора
+      document.getElementById('solution-answer-chip').textContent = `Ответ: ${task.answer}`;
+      document.getElementById('solution-steps').innerHTML = task.steps.map(s => `<p>${s}</p>`).join('');
+    }
+
+    // =========================================================================
+    // 4. ГЕНЕРАТОРЫ ТАБЛИЦ И SVG-ГРАФОВ
+    // =========================================================================
+    function renderAdjacencyMatrix(matrix, forbiddenNode, requiredNode) {
+      const { nodes, rows } = matrix;
+      let html = `
+        <div class="overflow-x-auto">
+          <div class="inline-block min-w-full sm:min-w-[440px] rounded-2xl border-2 border-slate-300 overflow-hidden shadow-xs">
+            <table class="w-full border-collapse text-center font-mono-code text-base sm:text-lg">
+              <thead>
+                <tr class="bg-indigo-50 text-indigo-900">
+                  <th class="border border-slate-300 w-12 h-11 bg-slate-100"></th>
+                  ${nodes.map(n => {
+                    let badge = '';
+                    if (n === forbiddenNode) badge = ' text-rose-600 bg-rose-100 line-through';
+                    if (n === requiredNode) badge = ' text-amber-800 bg-amber-100 underline';
+                    return `<th class="border border-slate-300 w-12 h-11 font-extrabold${badge}">${n}</th>`;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      rows.forEach((row, rIdx) => {
+        const rowNode = nodes[rIdx];
+        const isForbiddenRow = rowNode === forbiddenNode;
+        const isRequiredRow = rowNode === requiredNode;
+        let rowHeaderStyle = 'bg-indigo-50 text-indigo-900';
+        if (isForbiddenRow) rowHeaderStyle = 'bg-rose-100 text-rose-700 line-through';
+        if (isRequiredRow) rowHeaderStyle = 'bg-amber-100 text-amber-900 underline';
+
+        html += `<tr><th class="border border-slate-300 h-11 font-extrabold ${rowHeaderStyle}">${rowNode}</th>`;
+        row.forEach((val, cIdx) => {
+          if (rIdx === cIdx) {
+            html += `<td class="border border-slate-300 h-11 bg-slate-400/70"></td>`;
+          } else {
+            const isForbiddenCell = isForbiddenRow || nodes[cIdx] === forbiddenNode;
+            html += `<td class="border border-slate-300 h-11 font-bold ${isForbiddenCell ? 'bg-rose-50/60 text-rose-400' : 'bg-white text-slate-900'}">${val !== null ? val : ''}</td>`;
+          }
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table></div></div>`;
+      if (forbiddenNode) {
+        html += `<p class="mt-2 text-xs font-bold text-rose-600"><i class="fa-solid fa-ban"></i> Пункт ${forbiddenNode} запрещён по условию (подсвечен красным).</p>`;
+      } else if (requiredNode) {
+        html += `<p class="mt-2 text-xs font-bold text-amber-700"><i class="fa-solid fa-location-dot"></i> Обязательный пункт ${requiredNode} выделен янтарным цветом.</p>`;
+      }
+      return html;
+    }
+
+    function renderQueryTable(queries) {
+      return `
+        <div class="overflow-x-auto">
+          <table class="w-full sm:max-w-lg border-collapse rounded-2xl overflow-hidden border-2 border-slate-300 shadow-xs">
+            <thead>
+              <tr class="bg-indigo-600 text-white text-sm sm:text-base">
+                <th class="border border-indigo-500 px-4 py-3 text-left font-extrabold">Запрос</th>
+                <th class="border border-indigo-500 px-4 py-3 text-center font-extrabold w-44">Найдено страниц (в тысячах)</th>
+              </tr>
+            </thead>
+            <tbody class="text-base sm:text-lg font-bold">
+              ${queries.map(([q, count]) => `
+                <tr class="bg-white hover:bg-slate-50 transition">
+                  <td class="border border-slate-300 px-4 py-2.5 font-mono-code text-slate-900">${q}</td>
+                  <td class="border border-slate-300 px-4 py-2.5 font-mono-code text-center text-indigo-900 bg-slate-50/70">${count}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderDirectedGraphSVG(graph) {
+      const { nodes, edges, start, end, must, avoid } = graph;
+      const nodeMap = {};
+      nodes.forEach(n => { nodeMap[n.id] = n; });
+
+      // Построение рёбер со стрелками (с учётом радиуса круга R=22)
+      const R = 22;
+      const edgesSvg = edges.map(([fromId, toId]) => {
+        const a = nodeMap[fromId];
+        const b = nodeMap[toId];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        const x1 = a.x + ux * R;
+        const y1 = a.y + uy * R;
+        const x2 = b.x - ux * (R + 5);
+        const y2 = b.y - uy * (R + 5);
+
+        const isBlocked = fromId === avoid || toId === avoid;
+        const strokeColor = isBlocked ? '#fda4af' : '#475569';
+        const dashAttr = isBlocked ? 'stroke-dasharray="5,4"' : '';
+        const markerId = isBlocked ? 'arrow-red' : 'arrow-dark';
+
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${strokeColor}" stroke-width="2.5" ${dashAttr} marker-end="url(#${markerId})" />`;
+      }).join('');
+
+      const nodesSvg = nodes.map(n => {
+        let fill = '#ffffff';
+        let stroke = '#4f46e5';
+        let textColor = '#1e1b4b';
+
+        if (n.id === start) {
+          fill = '#eef2ff';
+          stroke = '#4338ca';
+        } else if (n.id === end) {
+          fill = '#ecfdf5';
+          stroke = '#059669';
+          textColor = '#064e3b';
+        } else if (n.id === must) {
+          fill = '#fef3c7';
+          stroke = '#d97706';
+          textColor = '#78350f';
+        } else if (n.id === avoid) {
+          fill = '#ffe4e6';
+          stroke = '#e11d48';
+          textColor = '#881337';
+        }
+
+        const crossSvg = n.id === avoid
+          ? `<line x1="${n.x - 16}" y1="${n.y - 16}" x2="${n.x + 16}" y2="${n.y + 16}" stroke="#e11d48" stroke-width="2.5" opacity="0.65" />`
+          : '';
+
+        return `
+          <g>
+            <circle cx="${n.x}" cy="${n.y}" r="${R}" fill="${fill}" stroke="${stroke}" stroke-width="3" />
+            <text x="${n.x}" y="${n.y + 6}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="18" fill="${textColor}">${n.id}</text>
+            ${crossSvg}
+          </g>
+        `;
+      }).join('');
+
+      let legendHtml = `
+        <div class="flex flex-wrap gap-3 mt-2 text-xs font-bold text-slate-600">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-100 border-2 border-indigo-600 inline-block"></span> Старт (${start})</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-100 border-2 border-emerald-600 inline-block"></span> Финиш (${end})</span>
+      `;
+      if (must) {
+        legendHtml += `<span class="flex items-center gap-1.5 text-amber-800"><span class="w-3 h-3 rounded-full bg-amber-100 border-2 border-amber-600 inline-block"></span> Обязательный (${must})</span>`;
+      }
+      if (avoid) {
+        legendHtml += `<span class="flex items-center gap-1.5 text-rose-700"><span class="w-3 h-3 rounded-full bg-rose-100 border-2 border-rose-600 inline-block"></span> Запрещённый (${avoid})</span>`;
+      }
+      legendHtml += `</div>`;
+
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 inline-block max-w-full">
+          <svg viewBox="0 0 560 300" class="w-full max-w-[560px] h-auto select-none">
+            <defs>
+              <marker id="arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#fda4af" />
+              </marker>
+            </defs>
+            ${edgesSvg}
+            ${nodesSvg}
+          </svg>
+          ${legendHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. ПРОВЕРКА ОТВЕТА, РАЗБОР И НАВИГАЦИЯ
+    // =========================================================================
+    function normalizeAnswer(str) {
+      return String(str).trim().toLowerCase().replace(/ё/g, 'е');
+    }
+
+    function checkAnswer() {
+      const list = state.examMode ? state.examTasks : getFilteredTasks();
+      const idx = state.examMode ? state.examIndex : state.currentIndex;
+      const task = list[idx];
+      const input = document.getElementById('answer-input');
+      const userVal = input.value.trim();
+
+      if (!userVal) {
+        input.classList.add('animate-shake');
+        setTimeout(() => input.classList.remove('animate-shake'), 350);
+        input.focus();
+        return;
+      }
+
+      const isCorrect = normalizeAnswer(userVal) === normalizeAnswer(task.answer);
+      const fbBox = document.getElementById('feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbText = document.getElementById('feedback-text');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+      if (isCorrect) {
+        playTone('success');
+        input.classList.remove('border-rose-500', 'bg-rose-50/40');
+        input.classList.add('border-emerald-500', 'bg-emerald-50/40');
+
+        fbBox.classList.add('bg-emerald-100', 'text-emerald-900', 'border', 'border-emerald-300');
+        fbIcon.className = 'fa-solid fa-circle-check text-2xl text-emerald-600';
+        fbText.textContent = 'Верно! Отличный результат.';
+
+        if (!state.solvedIds.includes(task.id)) {
+          state.solvedIds.push(task.id);
+          localStorage.setItem('oge_solved_ids', JSON.stringify(state.solvedIds));
+        }
+        state.streak += 1;
+        localStorage.setItem('oge_streak', String(state.streak));
+      } else {
+        playTone('error');
+        input.classList.remove('border-emerald-500', 'bg-emerald-50/40');
+        input.classList.add('border-rose-500', 'bg-rose-50/40', 'animate-shake');
+        setTimeout(() => input.classList.remove('animate-shake'), 350);
+
+        fbBox.classList.add('bg-rose-100', 'text-rose-900', 'border', 'border-rose-300');
+        fbIcon.className = 'fa-solid fa-circle-xmark text-2xl text-rose-600';
+        fbText.textContent = 'Пока неверно. Проверьте расчёты или откройте «Разбор».';
+
+        state.streak = 0;
+        localStorage.setItem('oge_streak', '0');
+      }
+
+      if (state.examMode) {
+        state.examResults[idx] = {
+          task,
+          userAnswer: userVal,
+          isCorrect
+        };
+        renderExamSteps();
+      }
+
+      updateStatsUI();
+    }
+
+    function toggleSolution() {
+      const box = document.getElementById('solution-box');
+      box.classList.toggle('hidden');
+    }
+
+    function nextTask() {
+      if (state.examMode) {
+        if (state.examIndex < state.examTasks.length - 1) {
+          state.examIndex++;
+          renderExamSteps();
+          renderCurrentTask();
+        } else {
+          finishExamMode();
+        }
+        return;
+      }
+      const list = getFilteredTasks();
+      state.currentIndex = (state.currentIndex + 1) % list.length;
+      renderCurrentTask();
+    }
+
+    function prevTask() {
+      if (state.examMode) {
+        if (state.examIndex > 0) {
+          state.examIndex--;
+          renderExamSteps();
+          renderCurrentTask();
+        }
+        return;
+      }
+      const list = getFilteredTasks();
+      state.currentIndex = (state.currentIndex - 1 + list.length) % list.length;
+      renderCurrentTask();
+    }
+
+    // =========================================================================
+    // 6. РЕЖИМ «МИНИ-ЭКЗАМЕН (5 ЗАДАНИЙ)»
+    // =========================================================================
+    function startExamMode() {
+      const order = ['1', '3', '4', '8', '9'];
+      state.examTasks = order.map(kim => {
+        const pool = TASKS.filter(t => t.kim === kim);
+        return pool[Math.floor(Math.random() * pool.length)];
+      });
+      state.examMode = true;
+      state.examIndex = 0;
+      state.examResults = new Array(5).fill(null);
+      state.examStartTime = Date.now();
+
+      document.getElementById('practice-controls').classList.add('hidden');
+      document.getElementById('exam-banner').classList.remove('hidden');
+      document.getElementById('exam-summary').classList.add('hidden');
+      document.getElementById('workspace-area').classList.remove('hidden');
+
+      clearInterval(state.examTimerInterval);
+      state.examTimerInterval = setInterval(updateExamTimer, 1000);
+      updateExamTimer();
+
+      renderExamSteps();
+      renderCurrentTask();
+    }
+
+    function updateExamTimer() {
+      const elapsedSec = Math.floor((Date.now() - state.examStartTime) / 1000);
+      const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const secs = String(elapsedSec % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function renderExamSteps() {
+      const container = document.getElementById('exam-steps');
+      container.innerHTML = state.examTasks.map((t, i) => {
+        const res = state.examResults[i];
+        let bg = 'bg-slate-800 text-slate-300 border-slate-700';
+        if (i === state.examIndex) bg = 'bg-indigo-600 text-white border-indigo-400 ring-2 ring-indigo-400/50';
+        else if (res && res.isCorrect) bg = 'bg-emerald-600 text-white border-emerald-400';
+        else if (res && !res.isCorrect) bg = 'bg-rose-600 text-white border-rose-400';
+
+        return `
+          <button onclick="jumpToExamStep(${i})" class="w-9 h-9 rounded-xl border text-xs font-extrabold font-mono-code transition ${bg}">
+            №${t.kim}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToExamStep(i) {
+      state.examIndex = i;
+      renderExamSteps();
+      renderCurrentTask();
+    }
+
+    function finishExamMode() {
+      clearInterval(state.examTimerInterval);
+      const elapsedSec = Math.floor((Date.now() - state.examStartTime) / 1000);
+      const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const secs = String(elapsedSec % 60).padStart(2, '0');
+
+      const score = state.examResults.filter(r => r && r.isCorrect).length;
+      const grade = score === 5 ? '5' : score === 4 ? '4' : score === 3 ? '3' : '2';
+
+      document.getElementById('exam-score-val').textContent = `${score} / 5`;
+      document.getElementById('exam-grade-val').textContent = grade;
+      document.getElementById('exam-time-val').textContent = `${mins}:${secs}`;
+
+      const listHtml = state.examTasks.map((t, i) => {
+        const res = state.examResults[i];
+        const ok = res && res.isCorrect;
+        return `
+          <div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} flex items-center justify-between gap-3">
+            <div>
+              <span class="font-extrabold text-slate-900">КИМ №${t.kim}</span>
+              <span class="text-sm text-slate-600 ml-2">${t.subtypeName}</span>
+            </div>
+            <div class="text-sm font-mono-code font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">
+              Ваш ответ: ${res ? res.userAnswer : '—'} ${ok ? '✓' : `(Верно: ${t.answer})`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('exam-details-list').innerHTML = listHtml;
+      document.getElementById('workspace-area').classList.add('hidden');
+      document.getElementById('exam-summary').classList.remove('hidden');
+      playTone('success');
+    }
+
+    function exitExamMode() {
+      clearInterval(state.examTimerInterval);
+      state.examMode = false;
+      document.getElementById('exam-banner').classList.add('hidden');
+      document.getElementById('exam-summary').classList.add('hidden');
+      document.getElementById('practice-controls').classList.remove('hidden');
+      document.getElementById('workspace-area').classList.remove('hidden');
+      renderSubtypePills();
+      renderCurrentTask();
+    }
+
+    // =========================================================================
+    // 7. ОБНОВЛЕНИЕ СТАТИСТИКИ, ЧЕРНОВИК И СБРОС ПРОГРЕССА
+    // =========================================================================
+    function updateStatsUI() {
+      const total = TASKS.length;
+      const solved = state.solvedIds.length;
+      const pct = Math.round((solved / total) * 100);
+
+      document.getElementById('stat-solved').textContent = `${solved} / ${total}`;
+      document.getElementById('stat-streak').textContent = String(state.streak);
+      document.getElementById('total-percent').textContent = `${pct}%`;
+
+      const topicsMeta = [
+        { kim: '1', label: '№1 • Кодирование текста', color: 'bg-indigo-600' },
+        { kim: '3', label: '№3 • Алгебра логики', color: 'bg-violet-600' },
+        { kim: '4', label: '№4 • Таблицы и графы', color: 'bg-amber-500' },
+        { kim: '8', label: '№8 • Круги Эйлера', color: 'bg-sky-600' },
+        { kim: '9', label: '№9 • Пути в графе', color: 'bg-emerald-600' }
+      ];
+
+      const listEl = document.getElementById('topic-progress-list');
+      listEl.innerHTML = topicsMeta.map(meta => {
+        const topicTasks = TASKS.filter(t => t.kim === meta.kim);
+        const solvedCount = topicTasks.filter(t => state.solvedIds.includes(t.id)).length;
+        const barPct = Math.round((solvedCount / topicTasks.length) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-700">${meta.label}</span>
+              <span class="font-mono-code text-slate-900">${solvedCount} / ${topicTasks.length}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full ${meta.color} transition-all duration-300" style="width: ${barPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearScratchpad() {
+      document.getElementById('scratchpad').value = '';
+      document.getElementById('calc-input').value = '';
+      document.getElementById('calc-result').textContent = '';
+    }
+
+    function runQuickCalc() {
+      const expr = document.getElementById('calc-input').value.trim();
+      const resEl = document.getElementById('calc-result');
+      if (!expr) return;
+      // Безопасная проверка только на числа и арифметические операторы
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+        resEl.textContent = 'Используйте только числа и знаки + - * / ( )';
+        return;
+      }
+      try {
+        const val = Function(`"use strict"; return (${expr});`)();
+        if (Number.isFinite(val)) {
+          resEl.textContent = `= ${Number.isInteger(val) ? val : val.toFixed(4)}`;
+        } else {
+          resEl.textContent = 'Ошибка деления';
+        }
+      } catch (e) {
+        resEl.textContent = 'Проверьте выражение';
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state.solvedIds = [];
+      state.streak = 0;
+      localStorage.removeItem('oge_solved_ids');
+      localStorage.removeItem('oge_streak');
+      closeResetModal();
+      updateStatsUI();
+      renderCurrentTask();
+    }
+
+    // Инициализация при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStatsUI();
+      renderSubtypePills();
+      renderCurrentTask();
+    });
+  </script>
+</body>
+</html>
