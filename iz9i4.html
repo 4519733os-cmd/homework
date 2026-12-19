@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОГЭ Информатика • Индивидуальный урок 60 мин • Задание №9 и №4 (32 слайда)</title>
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-СИСТЕМА И АВТОНОМНЫЕ СТИЛИ (БЕЗ ВНЕШНИХ ЗАВИСИМОСТЕЙ)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --indigo: #4338ca;
+      --indigo-dark: #312e81;
+      --indigo-soft: #eef2ff;
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+
+      --amber: #d97706;
+      --amber-dark: #92400e;
+      --amber-soft: #fffbeb;
+
+      --rose: #e11d48;
+      --rose-dark: #be123c;
+      --rose-soft: #fff1f2;
+
+      --violet: #7c3aed;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 14px 34px -14px rgba(15, 23, 42, 0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       ШАПКА, НАВИГАЦИЯ И ПАНЕЛЬ РАЗНОЦВЕТНОГО МАРКЕРА
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--indigo);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--indigo-dark);
+    }
+
+    .btn-soft-indigo {
+      background: var(--indigo-soft);
+      border-color: #c7d2fe;
+      color: var(--indigo-dark);
+    }
+
+    .btn-soft-indigo:hover:not(:disabled) {
+      background: #e0e7ff;
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: var(--emerald-dark);
+    }
+
+    .btn-soft-emerald:hover:not(:disabled) {
+      background: #d1fae5;
+    }
+
+    .btn-active-marker {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .btn-active-eraser {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #ffffff;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Выпадающее оглавление по 32 слайдам */
+    .toc-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 430px);
+      max-height: 430px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.22);
+      padding: 8px;
+      z-index: 80;
+    }
+
+    .toc-step-header {
+      padding: 6px 10px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--indigo);
+      margin-top: 4px;
+    }
+
+    .toc-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .toc-item:hover {
+      background: var(--bg-muted);
+    }
+
+    .toc-item.is-current {
+      background: var(--indigo);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Панель разноцветного маркера */
+    .marker-toolbar {
+      max-width: 1280px;
+      margin: 8px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .marker-left, .marker-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .palette-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+    }
+
+    .color-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .color-btn.is-selected {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--text-main);
+    }
+
+    .custom-color-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .custom-color-wrap input[type="color"] {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .width-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+
+    .width-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .width-btn.is-active {
+      background: #ffffff;
+      color: var(--indigo);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .progress-track {
+      max-width: 1280px;
+      margin: 8px auto 0;
+      height: 5px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--indigo);
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       СЦЕНА СЛАЙДА И КОМПОНЕНТЫ КОНТЕНТА
+       ========================================================================== */
+    .main-shell {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slide-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px 24px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Сквозной холст маркера поверх всего слайда */
+    .stage-overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      z-index: 40;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    .stage-overlay-canvas.is-live {
+      pointer-events: auto;
+    }
+
+    .stage-overlay-canvas.cursor-pen {
+      cursor: crosshair;
+    }
+
+    .stage-overlay-canvas.cursor-eraser {
+      cursor: cell;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .pill-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      border-color: #c7d2fe;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: #a7f3d0;
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: #fde68a;
+    }
+
+    .pill-rose {
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      border-color: #fecdd3;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    @media (min-width: 960px) {
+      .two-col {
+        grid-template-columns: 7fr 5fr;
+      }
+      .two-col-equal {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .three-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .graph-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .graph-svg {
+      width: 100%;
+      height: auto;
+      max-height: 350px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Рабочее поле весов вершин и заметок */
+    .work-panel {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 290px;
+    }
+
+    .panel-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btns {
+      display: inline-flex;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 11px;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background: #ffffff;
+      color: var(--indigo-dark);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+    }
+
+    .weight-cell {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .weight-cell label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo-dark);
+    }
+
+    .weight-cell input {
+      width: 100%;
+      text-align: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+    }
+
+    .weight-cell input:focus {
+      outline: 2px solid var(--indigo);
+      border-color: var(--indigo);
+    }
+
+    .sum-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      background: #ffffff;
+      color: var(--text-main);
+      resize: vertical;
+    }
+
+    .notes-area:focus {
+      outline: 2px solid var(--indigo);
+      border-color: var(--indigo);
+    }
+
+    /* Блок пошагового разбора */
+    .solution-box {
+      border-radius: var(--radius-md);
+      border: 1px solid #a7f3d0;
+      background: var(--emerald-soft);
+      padding: 14px 16px;
+    }
+
+    .solution-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .answer-chip {
+      padding: 5px 14px;
+      border-radius: 12px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .step-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      font-size: 13.5px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Таблица смежности для Задания №4 */
+    .matrix-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--border-light);
+      padding: 7px 9px;
+      text-align: center;
+    }
+
+    .matrix-table th {
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      font-weight: 800;
+    }
+
+    .matrix-table td.is-dash {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .matrix-table th.is-hl,
+    .matrix-table td.is-hl {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      font-weight: 800;
+    }
+
+    /* Карточки теории и маршрута */
+    .info-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      padding: 16px;
+    }
+
+    .info-card h3 {
+      margin: 8px 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .info-card p, .info-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       ПЕЧАТЬ / СОХРАНЕНИЕ В PDF
+       ========================================================================== */
+    @media print {
+      .topbar, .footer-bar, .stage-overlay-canvas, .tab-btns, .btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .main-shell {
+        padding: 0;
+        max-width: 100%;
+      }
+      .slide-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        page-break-after: always;
+        min-height: auto;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Верхняя панель навигации и управления уроком -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ОГЭ</div>
+        <div>
+          <p class="brand-title">Индивидуальный урок (60 мин) • Задание №9 + №4</p>
+          <p class="brand-sub">Формат 1-на-1 • 32 слайда • Ориентированные графы и таблицы</p>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button id="prevBtn" type="button" class="btn" aria-label="Назад">← Назад</button>
+        <button id="tocBtn" type="button" class="btn btn-soft-indigo tabular" title="Открыть оглавление по шагам">
+          <span id="slideCounter">1 / 32</span>
+          <span>▾</span>
+        </button>
+        <button id="nextBtn" type="button" class="btn btn-primary" aria-label="Вперёд">Вперёд →</button>
+
+        <div id="tocDropdown" class="toc-dropdown hidden" role="menu" aria-label="Оглавление слайдов"></div>
+      </div>
+
+      <div class="actions-group">
+        <button id="toggleMarkerBarBtn" type="button" class="btn btn-soft-indigo" title="Показать или скрыть панель маркера">
+          <span>🖍️</span>
+          <span>Маркер</span>
+        </button>
+        <button id="toggleSolBtn" type="button" class="btn btn-soft-emerald">
+          Показать разбор
+        </button>
+        <button id="printBtn" type="button" class="btn" title="Печать или сохранение в PDF">
+          <span>🖨️</span>
+          <span>PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Панель разноцветного маркера -->
+    <div id="markerToolbar" class="marker-toolbar" aria-label="Панель разноцветного маркера">
+      <div class="marker-left">
+        <button id="markerModeBtn" type="button" class="btn btn-primary" style="padding: 6px 11px; font-size: 12px;">
+          <span id="markerModeIcon">✏️</span>
+          <span id="markerModeLabel">Маркер по слайду: ВЫКЛ (M)</span>
+        </button>
+
+        <div class="palette-row" role="group" aria-label="Быстрые цвета маркера">
+          <button type="button" class="color-btn is-selected" data-color="#4338ca" title="Индиго — основной счёт" style="background:#4338ca;"></button>
+          <button type="button" class="color-btn" data-color="#e11d48" title="Красный — запрещённый город / вычёркивание" style="background:#e11d48;"></button>
+          <button type="button" class="color-btn" data-color="#d97706" title="Янтарный — обязательный город / внимание" style="background:#d97706;"></button>
+          <button type="button" class="color-btn" data-color="#059669" title="Изумрудный — верный путь / проверка" style="background:#059669;"></button>
+          <button type="button" class="color-btn" data-color="#7c3aed" title="Фиолетовый — дополнительная ветка" style="background:#7c3aed;"></button>
+          <button type="button" class="color-btn" data-color="#0f172a" title="Графитовый — заметки и стрелки" style="background:#0f172a;"></button>
+          <label class="custom-color-wrap" title="Выбрать произвольный цвет">
+            <span>Цвет</span>
+            <input id="customColorInput" type="color" value="#4338ca" />
+          </label>
+        </div>
+
+        <div class="width-group" role="group" aria-label="Толщина маркера">
+          <button type="button" class="width-btn" data-width="2.5">Тонкий</button>
+          <button type="button" class="width-btn is-active" data-width="4">Средний</button>
+          <button type="button" class="width-btn" data-width="7">Толстый</button>
+        </div>
+      </div>
+
+      <div class="marker-right">
+        <button id="eraserBtn" type="button" class="btn" style="padding: 6px 10px; font-size: 12px;">🧽 Ластик</button>
+        <button id="undoBtn" type="button" class="btn" style="padding: 6px 10px; font-size: 12px;">↩ Отмена</button>
+        <button id="clearMarkerBtn" type="button" class="btn" style="padding: 6px 10px; font-size: 12px; color:#be123c; border-color:#fecdd3; background:#fff1f2;">Очистить</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width: 3.125%;"></div>
+    </div>
+  </header>
+
+  <!-- Основная рабочая сцена слайда -->
+  <main class="main-shell">
+    <section id="slideCard" class="slide-card">
+      <!-- Слой рисования поверх всего слайда -->
+      <canvas id="stageCanvas" class="stage-overlay-canvas cursor-pen"></canvas>
+      <div id="slideContent" class="slide-inner"></div>
+    </section>
+
+    <footer class="footer-bar">
+      <div>
+        Клавиши: <kbd>←</kbd> <kbd>→</kbd> — слайды • <kbd>M</kbd> — маркер поверх слайда
+      </div>
+      <div id="footerStepText" class="tabular">Шаг урока • 60 минут</div>
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       ДАННЫЕ СЛАЙДОВ, ОРИЕНТИРОВАННЫХ ГРАФОВ (SVG) И ТАБЛИЦ СМЕЖНОСТИ
+       ========================================================================== */
+
+    const NODE_PALETTE = {
+      default: { fill: '#ffffff', stroke: '#4338ca', text: '#0f172a', sw: 3 },
+      start:   { fill: '#4338ca', stroke: '#312e81', text: '#ffffff', sw: 3 },
+      end:     { fill: '#059669', stroke: '#047857', text: '#ffffff', sw: 3 },
+      must:    { fill: '#fef3c7', stroke: '#d97706', text: '#92400e', sw: 3.5 },
+      avoid:   { fill: '#ffe4e6', stroke: '#e11d48', text: '#be123c', sw: 3.5 }
+    };
+
+    /**
+     * Строит автономный SVG-граф с маркером стрелки <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">.
+     */
+    function renderGraphSvg(cfg) {
+      try {
+        const w = cfg.width || 640;
+        const h = cfg.height || 330;
+        const r = 23;
+        const byId = {};
+        cfg.nodes.forEach((n) => { byId[n.id] = n; });
+
+        const edgesSvg = cfg.edges.map(([fromId, toId, bend = 0]) => {
+          const a = byId[fromId];
+          const b = byId[toId];
+          if (!a || !b) return '';
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len;
+          const uy = dy / len;
+
+          const x1 = a.x + ux * (r + 1);
+          const y1 = a.y + uy * (r + 1);
+          const x2 = b.x - ux * (r + 4);
+          const y2 = b.y - uy * (r + 4);
+
+          if (bend !== 0) {
+            const nx = -uy;
+            const ny = ux;
+            const cx = (x1 + x2) / 2 + nx * bend;
+            const cy = (y1 + y2) / 2 + ny * bend;
+            return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)" />`;
+          }
+
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)" />`;
+        }).join('');
+
+        const nodesSvg = cfg.nodes.map((n) => {
+          const st = NODE_PALETTE[n.role || 'default'] || NODE_PALETTE.default;
+          return `
+            <g transform="translate(${n.x}, ${n.y})">
+              <circle cx="0" cy="0" r="${r}" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${st.sw}" />
+              <text x="0" y="1" text-anchor="middle" dominant-baseline="central" fill="${st.text}" font-size="15" font-weight="800">${n.label}</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <div class="graph-box">
+            <svg class="graph-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Ориентированный граф дорог">
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                </marker>
+              </defs>
+              ${edgesSvg}
+              ${nodesSvg}
+            </svg>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#4338ca;"></i>Старт</span>
+              <span><i class="legend-dot" style="background:#059669;"></i>Финиш</span>
+              <span><i class="legend-dot" style="background:#f59e0b;"></i>Обязательный город</span>
+              <span><i class="legend-dot" style="background:#e11d48;"></i>Запрещённый город</span>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error('Ошибка рендера SVG-графа:', err);
+        return '<div class="info-card">Ошибка отображения графа.</div>';
+      }
+    }
+
+    /**
+     * Генерирует таблицу смежности для повторения Задания №4.
+     */
+    function renderMatrixHtml(labels, matrix, highlightLabel = null) {
+      const ths = labels.map((lbl) => {
+        const hl = highlightLabel === lbl ? ' class="is-hl"' : '';
+        return `<th${hl}>${lbl}</th>`;
+      }).join('');
+
+      const rows = labels.map((rLbl, r) => {
+        const rHl = highlightLabel === rLbl ? ' class="is-hl"' : '';
+        const tds = labels.map((cLbl, c) => {
+          const cHl = highlightLabel === cLbl;
+          if (r === c) {
+            return `<td class="is-dash${cHl ? ' is-hl' : ''}">—</td>`;
+          }
+          const val = matrix[r][c];
+          const text = val !== null && val !== undefined ? val : '';
+          return `<td${(rHl || cHl) ? ' class="is-hl"' : ''}>${text}</td>`;
+        }).join('');
+        return `<tr><th${rHl}>${rLbl}</th>${tds}</tr>`;
+      }).join('');
+
+      return `
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr><th>Пункт</th>${ths}</tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // --- Схемы графов (8, 9 и 11 городов) ---
+    const G8_BASE_NODES = [
+      { id: 'A', label: 'А', x: 65,  y: 165, role: 'start' },
+      { id: 'B', label: 'Б', x: 195, y: 65 },
+      { id: 'V', label: 'В', x: 195, y: 165 },
+      { id: 'G', label: 'Г', x: 195, y: 265 },
+      { id: 'D', label: 'Д', x: 350, y: 85 },
+      { id: 'E', label: 'Е', x: 350, y: 245 },
+      { id: 'Zh', label: 'Ж', x: 470, y: 165 },
+      { id: 'K', label: 'К', x: 575, y: 165, role: 'end' }
+    ];
+
+    const G8_TASK1 = {
+      width: 640,
+      height: 330,
+      nodes: G8_BASE_NODES,
+      edges: [
+        ['A', 'B'], ['A', 'V'], ['A', 'G'],
+        ['B', 'D'], ['V', 'B'], ['V', 'D'], ['V', 'E'],
+        ['G', 'V'], ['G', 'E'], ['D', 'Zh'], ['E', 'Zh'],
+        ['Zh', 'K'], ['D', 'K', -14], ['E', 'K', 14]
+      ]
+    };
+
+    function makeG8(hlId = null, role = null) {
+      return {
+        width: 640,
+        height: 330,
+        nodes: G8_BASE_NODES.map((n) => (hlId && n.id === hlId ? { ...n, role } : n)),
+        edges: [
+          ['A', 'B'], ['A', 'V'], ['A', 'G'],
+          ['B', 'D'], ['V', 'B'], ['V', 'D'], ['V', 'E'],
+          ['G', 'E'], ['D', 'Zh'], ['E', 'Zh'],
+          ['Zh', 'K'], ['D', 'K', -12]
+        ]
+      };
+    }
+
+    const G9_BASE_NODES = [
+      { id: 'A',  label: 'А', x: 65,  y: 165, role: 'start' },
+      { id: 'B',  label: 'Б', x: 195, y: 65 },
+      { id: 'V',  label: 'В', x: 195, y: 165 },
+      { id: 'G',  label: 'Г', x: 195, y: 265 },
+      { id: 'D',  label: 'Д', x: 345, y: 75 },
+      { id: 'E',  label: 'Е', x: 345, y: 165 },
+      { id: 'Zh', label: 'Ж', x: 345, y: 255 },
+      { id: 'Z',  label: 'З', x: 470, y: 165 },
+      { id: 'I',  label: 'И', x: 575, y: 165, role: 'end' }
+    ];
+
+    function makeG9(hlId = null, role = null) {
+      return {
+        width: 640,
+        height: 330,
+        nodes: G9_BASE_NODES.map((n) => (hlId && n.id === hlId ? { ...n, role } : n)),
+        edges: [
+          ['A', 'B'], ['A', 'V'], ['A', 'G'],
+          ['B', 'D'], ['B', 'E'], ['V', 'E'],
+          ['G', 'V'], ['G', 'Zh'], ['D', 'Z'],
+          ['E', 'D'], ['E', 'Z'], ['E', 'Zh'],
+          ['Zh', 'Z'], ['Z', 'I'], ['D', 'I', -16], ['Zh', 'I', 16]
+        ]
+      };
+    }
+
+    const G11_BASE_NODES = [
+      { id: 'A',  label: 'А', x: 58,  y: 165, role: 'start' },
+      { id: 'B',  label: 'Б', x: 170, y: 65 },
+      { id: 'V',  label: 'В', x: 170, y: 165 },
+      { id: 'G',  label: 'Г', x: 170, y: 265 },
+      { id: 'D',  label: 'Д', x: 300, y: 80 },
+      { id: 'E',  label: 'Е', x: 300, y: 165 },
+      { id: 'Zh', label: 'Ж', x: 300, y: 250 },
+      { id: 'Z',  label: 'З', x: 425, y: 105 },
+      { id: 'I',  label: 'И', x: 425, y: 225 },
+      { id: 'K',  label: 'К', x: 515, y: 165 },
+      { id: 'L',  label: 'Л', x: 592, y: 165, role: 'end' }
+    ];
+
+    function makeG11(hlId = null, role = null) {
+      return {
+        width: 650,
+        height: 330,
+        nodes: G11_BASE_NODES.map((n) => (hlId && n.id === hlId ? { ...n, role } : n)),
+        edges: [
+          ['A', 'B'], ['A', 'V'], ['A', 'G'],
+          ['B', 'D'], ['V', 'D'], ['V', 'E'],
+          ['G', 'V'], ['G', 'Zh'], ['D', 'Z'],
+          ['E', 'Z'], ['E', 'I'], ['Zh', 'I'],
+          ['Z', 'K'], ['I', 'K'], ['Z', 'L', -16], ['I', 'L', 16], ['K', 'L']
+        ]
+      };
+    }
+
+    // --- 32 слайда индивидуального часового занятия (60 минут) ---
+    const SLIDES = [
+      // 1
+      {
+        id: 1,
+        step: 'Маршрут урока (60 мин)',
+        title: 'Индивидуальное занятие • ОГЭ по информатике (60 минут)',
+        type: 'route'
+      },
+      // 2
+      {
+        id: 2,
+        step: 'Теория и алгоритмы',
+        title: 'Три прототипа Задания №9: опорная схема',
+        type: 'theory'
+      },
+      // 3
+      {
+        id: 3,
+        step: 'Шаг 1 • Совместный разбор (Уровень 1)',
+        title: 'Шаг 1. Совместный разбор (15 мин) • Схемы на 8 городов',
+        subtitle: 'Решаем вместе с комментариями: учимся ставить единицу на старте и суммировать входящие стрелки.',
+        pill: 'pill-indigo',
+        type: 'step_intro'
+      },
+      // 4
+      {
+        id: 4,
+        step: 'Шаг 1 • Уровень 1 (8 городов)',
+        tag: 'Задача 1 • Базовый подсчёт (А → К)',
+        pill: 'pill-indigo',
+        type: 'graph_problem',
+        question: 'На рисунке — схема дорог между городами А, Б, В, Г, Д, Е, Ж, К. Двигаться можно только по стрелкам. Сколько существует различных путей из города А в город К?',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'К'],
+        graph: G8_TASK1,
+        answer: '16',
+        steps: [
+          'Начало пути: <strong>А = 1</strong>.',
+          '<strong>Г = А(1) = 1</strong>; <strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Б = А(1) + В(2) = 3</strong>; <strong>Е = В(2) + Г(1) = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>; <strong>Ж = Д(5) + Е(3) = 8</strong>.',
+          'Финиш: <strong>К = Д(5) + Е(3) + Ж(8) = 16</strong>.'
+        ]
+      },
+      // 5
+      {
+        id: 5,
+        step: 'Шаг 1 • Разбор Задачи 1',
+        tag: 'Разбор • Задача 1 (А → К)',
+        pill: 'pill-emerald',
+        title: 'Пошаговый разбор Задачи 1',
+        answer: '16',
+        graph: G8_TASK1,
+        steps: [
+          'Старт: <strong>А = 1</strong>.',
+          '<strong>Г = А(1) = 1</strong>, затем <strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Б = А(1) + В(2) = 3</strong>, <strong>Е = В(2) + Г(1) = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>, <strong>Ж = Д(5) + Е(3) = 8</strong>.',
+          '<strong>К = Д(5) + Е(3) + Ж(8) = 16</strong>.'
+        ]
+      },
+      // 6
+      {
+        id: 6,
+        step: 'Шаг 1 • Уровень 1 (8 городов)',
+        tag: 'Задача 2 • Через город В',
+        pill: 'pill-amber',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город К, проходящих через город В? Обязательный город В выделен янтарным цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'К'],
+        graph: makeG8('V', 'must'),
+        answer: '7',
+        steps: [
+          'До города <strong>В</strong> ведут 2 маршрута: <strong>А → В</strong> и <strong>А → Г → В</strong>.',
+          'От вершины В пути идут в Б, Д, Е и Ж без захода в обходную ветку Г → Е → Ж.',
+          'Суммируя веса подходящих маршрутов до К, получаем <strong>7</strong>.'
+        ]
+      },
+      // 7
+      {
+        id: 7,
+        step: 'Шаг 1 • Разбор Задачи 2',
+        tag: 'Разбор • Задача 2 (Через В)',
+        pill: 'pill-amber',
+        title: 'Пошаговый разбор Задачи 2',
+        answer: '7',
+        graph: makeG8('V', 'must'),
+        steps: [
+          'Обязательный город <strong>В</strong> выделен янтарным цветом.',
+          'В вершину В приходят пути через А→В и А→Г→В.',
+          'Учитываем только продолжения маршрута через В к финишу К: всего <strong>7</strong> путей.'
+        ]
+      },
+      // 8
+      {
+        id: 8,
+        step: 'Шаг 1 • Уровень 1 (8 городов)',
+        tag: 'Задача 3 • НЕ через город Е',
+        pill: 'pill-rose',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город К, НЕ проходящих через город Е? Запрещённый город Е выделен розовым цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'К'],
+        graph: makeG8('E', 'avoid'),
+        answer: '10',
+        steps: [
+          'Вычёркиваем город <strong>Е</strong> и все входящие/исходящие стрелки.',
+          '<strong>А = 1</strong> → <strong>Г = 1</strong> → <strong>В = 2</strong> → <strong>Б = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>.',
+          '<strong>Ж = Д(5) = 5</strong> (дорога Е→Ж закрыта).',
+          '<strong>К = Д(5) + Ж(5) = 10</strong> (дорога Е→К закрыта).'
+        ]
+      },
+      // 9
+      {
+        id: 9,
+        step: 'Шаг 1 • Разбор Задачи 3',
+        tag: 'Разбор • Задача 3 (Без Е)',
+        pill: 'pill-rose',
+        title: 'Пошаговый разбор Задачи 3',
+        answer: '10',
+        graph: makeG8('E', 'avoid'),
+        steps: [
+          'Город <strong>Е</strong> и дороги В→Е, Г→Е, Е→Ж, Е→К исключены.',
+          '<strong>А = 1</strong>, <strong>Г = 1</strong>, <strong>В = 2</strong>, <strong>Б = 3</strong>, <strong>Д = 5</strong>.',
+          '<strong>Ж = Д(5) = 5</strong>, <strong>К = Д(5) + Ж(5) = 10</strong>.'
+        ]
+      },
+      // 10
+      {
+        id: 10,
+        step: 'Шаг 2 • Практика вслух (Уровень 2)',
+        title: 'Шаг 2. Практика с комментированием вслух (15 мин) • 9 городов',
+        subtitle: 'Проговаривай вслух каждый шаг перед тем, как вписать вес вершины.',
+        pill: 'pill-emerald',
+        type: 'step_intro'
+      },
+      // 11
+      {
+        id: 11,
+        step: 'Шаг 2 • Уровень 2 (9 городов)',
+        tag: 'Задача 4 • Базовый подсчёт (А → И)',
+        pill: 'pill-indigo',
+        type: 'graph_problem',
+        question: 'На схеме — дороги между городами А, Б, В, Г, Д, Е, Ж, З, И. Двигаться можно только по стрелкам. Сколько существует различных путей из города А в город И?',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И'],
+        graph: makeG9(),
+        answer: '19',
+        steps: [
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>.',
+          '<strong>В = А(1) + Г(1) = 2</strong>; <strong>Е = Б(1) + В(2) = 3</strong>.',
+          '<strong>Д = Б(1) + Е(3) = 4</strong>; <strong>Ж = Г(1) + Е(3) = 4</strong>.',
+          '<strong>З = Д(4) + Е(3) + Ж(4) = 11</strong>.',
+          '<strong>И = Д(4) + Ж(4) + З(11) = 19</strong>.'
+        ]
+      },
+      // 12
+      {
+        id: 12,
+        step: 'Шаг 2 • Разбор Задачи 4',
+        tag: 'Разбор • Задача 4 (А → И)',
+        pill: 'pill-emerald',
+        title: 'Пошаговый разбор Задачи 4',
+        answer: '19',
+        graph: makeG9(),
+        steps: [
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>.',
+          '<strong>В = 2</strong>, <strong>Е = 3</strong>.',
+          '<strong>Д = 4</strong>, <strong>Ж = 4</strong>.',
+          '<strong>З = 4 + 3 + 4 = 11</strong>.',
+          '<strong>И = 4 + 4 + 11 = 19</strong>.'
+        ]
+      },
+      // 13
+      {
+        id: 13,
+        step: 'Шаг 2 • Уровень 2 (9 городов)',
+        tag: 'Задача 5 • Через город Е',
+        pill: 'pill-amber',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город И, проходящих через город Е? Обязательный город Е выделен янтарным цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И'],
+        graph: makeG9('E', 'must'),
+        answer: '19',
+        steps: [
+          'Все маршруты из старта А в финиш И на данной схеме проходят через вершину <strong>Е</strong>.',
+          'Обходных путей, минующих Е, нет.',
+          'Число путей равно <strong>19</strong>.'
+        ]
+      },
+      // 14
+      {
+        id: 14,
+        step: 'Шаг 2 • Разбор Задачи 5',
+        tag: 'Разбор • Задача 5 (Через Е)',
+        pill: 'pill-amber',
+        title: 'Пошаговый разбор Задачи 5',
+        answer: '19',
+        graph: makeG9('E', 'must'),
+        steps: [
+          'Город <strong>Е</strong> (янтарный) лежит на всех путях от А до И в этом графе.',
+          'Итоговое количество путей: <strong>19</strong>.'
+        ]
+      },
+      // 15
+      {
+        id: 15,
+        step: 'Шаг 2 • Уровень 2 (9 городов)',
+        tag: 'Задача 6 • НЕ через город В',
+        pill: 'pill-rose',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город И, НЕ проходящих через город В? Запрещённый город В выделен розовым цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И'],
+        graph: makeG9('V', 'avoid'),
+        answer: '9',
+        steps: [
+          'Удаляем город <strong>В</strong> и стрелки А→В, Г→В, В→Е.',
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>, <strong>Е = Б(1) = 1</strong>.',
+          '<strong>Д = Б(1) + Е(1) = 2</strong>; <strong>Ж = Г(1) + Е(1) = 2</strong>.',
+          '<strong>З = Д(2) + Е(1) + Ж(2) = 5</strong>.',
+          '<strong>И = Д(2) + Ж(2) + З(5) = 9</strong>.'
+        ]
+      },
+      // 16
+      {
+        id: 16,
+        step: 'Шаг 2 • Разбор Задачи 6',
+        tag: 'Разбор • Задача 6 (Без В)',
+        pill: 'pill-rose',
+        title: 'Пошаговый разбор Задачи 6',
+        answer: '9',
+        graph: makeG9('V', 'avoid'),
+        steps: [
+          'Город <strong>В</strong> и связанные с ним стрелки удалены.',
+          '<strong>Е = Б(1) = 1</strong>, <strong>Д = 2</strong>, <strong>Ж = 2</strong>.',
+          '<strong>З = 5</strong>, <strong>И = 9</strong>.'
+        ]
+      },
+      // 17
+      {
+        id: 17,
+        step: 'Шаг 3 • Чек-поинт (Уровень 3)',
+        title: 'Шаг 3. Самостоятельный экзаменационный чек-поинт (10 мин) • 11 городов',
+        subtitle: 'Решаешь самостоятельно на время и внимательность, затем сверяем результат.',
+        pill: 'pill-rose',
+        type: 'step_intro'
+      },
+      // 18
+      {
+        id: 18,
+        step: 'Шаг 3 • Уровень 3 (11 городов)',
+        tag: 'Задача 7 • Базовый подсчёт (А → Л)',
+        pill: 'pill-indigo',
+        type: 'graph_problem',
+        question: 'На схеме — дороги между городами А, Б, В, Г, Д, Е, Ж, З, И, К, Л. Двигаться можно только по стрелкам. Сколько существует различных путей из города А в город Л?',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К', 'Л'],
+        graph: makeG11(),
+        answer: '16',
+        steps: [
+          '<strong>А = 1</strong>; <strong>Б = 1</strong>, <strong>Г = 1</strong>, <strong>В = А(1) + Г(1) = 2</strong>, <strong>Ж = Г(1) = 1</strong>.',
+          '<strong>Д = Б(1) + В(2) = 3</strong>; <strong>Е = В(2) = 2</strong>.',
+          '<strong>З = Д(3) + Е(2) = 5</strong>; <strong>И = Е(2) + Ж(1) = 3</strong>.',
+          '<strong>К = З(5) + И(3) = 8</strong>.',
+          '<strong>Л = З(5) + И(3) + К(8) = 16</strong>.'
+        ]
+      },
+      // 19
+      {
+        id: 19,
+        step: 'Шаг 3 • Сверка Задачи 7',
+        tag: 'Сверка • Задача 7 (А → Л)',
+        pill: 'pill-emerald',
+        title: 'Пошаговая сверка Задачи 7',
+        answer: '16',
+        graph: makeG11(),
+        steps: [
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>, <strong>В = 2</strong>, <strong>Ж = 1</strong>.',
+          '<strong>Д = 3</strong>, <strong>Е = 2</strong> → <strong>З = 5</strong>, <strong>И = 3</strong>.',
+          '<strong>К = 8</strong> → <strong>Л = 5 + 3 + 8 = 16</strong>.'
+        ]
+      },
+      // 20
+      {
+        id: 20,
+        step: 'Шаг 3 • Уровень 3 (11 городов)',
+        tag: 'Задача 8 • Через город З',
+        pill: 'pill-amber',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город Л, проходящих через город З? Обязательный город З выделен янтарным цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К', 'Л'],
+        graph: makeG11('Z', 'must'),
+        answer: '10',
+        steps: [
+          'До обязательного города <strong>З</strong> ведут маршруты через Д и Е: <strong>З = Д(3) + Е(2) = 5</strong>.',
+          'Из города З ведут две дороги: напрямую в финиш Л (5 путей) и через К в Л (5 путей).',
+          'Итого через город З: <strong>5 + 5 = 10</strong> путей.'
+        ]
+      },
+      // 21
+      {
+        id: 21,
+        step: 'Шаг 3 • Сверка Задачи 8',
+        tag: 'Сверка • Задача 8 (Через З)',
+        pill: 'pill-amber',
+        title: 'Пошаговая сверка Задачи 8',
+        answer: '10',
+        graph: makeG11('Z', 'must'),
+        steps: [
+          'Обязательный город <strong>З</strong> (янтарный) принимает <strong>5</strong> путей (через Д и Е).',
+          'Из З путь идёт в Л напрямую (<strong>5</strong>) и через К → Л (<strong>5</strong>).',
+          'Всего: <strong>10</strong> путей.'
+        ]
+      },
+      // 22
+      {
+        id: 22,
+        step: 'Шаг 3 • Уровень 3 (11 городов)',
+        tag: 'Задача 9 • НЕ через город Е',
+        pill: 'pill-rose',
+        type: 'graph_problem',
+        question: 'Сколько существует различных путей из города А в город Л, НЕ проходящих через город Е? Запрещённый город Е выделен розовым цветом.',
+        vertices: ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К', 'Л'],
+        graph: makeG11('E', 'avoid'),
+        answer: '8',
+        steps: [
+          'Вычёркиваем город <strong>Е</strong> и стрелки В→Е, Е→З, Е→И.',
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>, <strong>В = 2</strong>, <strong>Ж = 1</strong>.',
+          '<strong>Д = Б(1) + В(2) = 3</strong>; <strong>И = Ж(1) = 1</strong>.',
+          '<strong>З = Д(3) = 3</strong>; <strong>К = З(3) + И(1) = 4</strong>.',
+          '<strong>Л = З(3) + И(1) + К(4) = 8</strong>.'
+        ]
+      },
+      // 23
+      {
+        id: 23,
+        step: 'Шаг 3 • Сверка Задачи 9',
+        tag: 'Сверка • Задача 9 (Без Е)',
+        pill: 'pill-rose',
+        title: 'Пошаговая сверка Задачи 9',
+        answer: '8',
+        graph: makeG11('E', 'avoid'),
+        steps: [
+          'Город <strong>Е</strong> и дороги В→Е, Е→З, Е→И удалены.',
+          '<strong>Д = 3</strong>, <strong>И = 1</strong>, <strong>З = 3</strong>, <strong>К = 4</strong>.',
+          '<strong>Л = 3 + 1 + 4 = 8</strong>.'
+        ]
+      },
+      // 24
+      {
+        id: 24,
+        step: 'Шаг 4 • Повторение №4 (15 мин)',
+        title: 'Шаг 4. Повторение Задания №4 (15 мин) • Таблицы смежности',
+        subtitle: 'Вспоминаем поиск кратчайшего пути по таблице: прямой путь, без захода в пункт и через обязательный пункт.',
+        pill: 'pill-emerald',
+        type: 'step_intro'
+      },
+      // 25
+      {
+        id: 25,
+        step: 'Шаг 4 • Задание №4 (Прямой путь)',
+        tag: 'Повторение 1 • Кратчайший путь (A → E)',
+        pill: 'pill-indigo',
+        type: 'matrix_problem',
+        question: 'Между пунктами A, B, C, D, E построены дороги, длины которых указаны в таблице. Определите длину кратчайшего пути между пунктами A и E.',
+        labels: ['A', 'B', 'C', 'D', 'E'],
+        matrix: [
+          [null, 3,    7,    null, null],
+          [3,    null, 2,    6,    null],
+          [7,    2,    null, 3,    9   ],
+          [null, 6,    3,    null, 4   ],
+          [null, null, 9,    4,    null]
+        ],
+        highlight: null,
+        answer: '12',
+        steps: [
+          '<strong>A → B → C → D → E = 3 + 2 + 3 + 4 = 12</strong> (кратчайший).',
+          '<strong>A → B → D → E = 3 + 6 + 4 = 13</strong>.',
+          '<strong>A → C → D → E = 7 + 3 + 4 = 14</strong>.',
+          '<strong>A → C → E = 7 + 9 = 16</strong>.'
+        ]
+      },
+      // 26
+      {
+        id: 26,
+        step: 'Шаг 4 • Разбор Повторения 1',
+        tag: 'Разбор • Повторение 1 (A → E)',
+        pill: 'pill-emerald',
+        title: 'Решение • Повторение 1 (Кратчайший путь)',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E'],
+        matrix: [
+          [null, 3,    7,    null, null],
+          [3,    null, 2,    6,    null],
+          [7,    2,    null, 3,    9   ],
+          [null, 6,    3,    null, 4   ],
+          [null, null, 9,    4,    null]
+        ],
+        highlight: null,
+        steps: [
+          '<strong>A → B → C → D → E = 3 + 2 + 3 + 4 = 12</strong> — наименьшая длина.',
+          '<strong>A → B → D → E = 13</strong>, <strong>A → C → D → E = 14</strong>, <strong>A → C → E = 16</strong>.'
+        ]
+      },
+      // 27
+      {
+        id: 27,
+        step: 'Шаг 4 • Задание №4 (Без пункта C)',
+        tag: 'Повторение 2 • НЕ через пункт C (A → F)',
+        pill: 'pill-rose',
+        type: 'matrix_problem',
+        question: 'Определите длину кратчайшего пути между пунктами A и F, НЕ проходящего через пункт C.',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        matrix: [
+          [null, 4,    3,    9,    null, null],
+          [4,    null, 2,    null, 7,    null],
+          [3,    2,    null, 4,    5,    null],
+          [9,    null, 4,    null, null, 3   ],
+          [null, 7,    5,    null, null, 2   ],
+          [null, null, null, 3,    2,    null]
+        ],
+        highlight: 'C',
+        answer: '12',
+        steps: [
+          'Исключаем строку и столбец <strong>C</strong> (выделены янтарным).',
+          '<strong>A → D → F = 9 + 3 = 12</strong>.',
+          '<strong>A → B → E → F = 4 + 7 + 2 = 13</strong>.',
+          'Кратчайший путь без захода в C: <strong>12</strong>.'
+        ]
+      },
+      // 28
+      {
+        id: 28,
+        step: 'Шаг 4 • Разбор Повторения 2',
+        tag: 'Разбор • Повторение 2 (Без C)',
+        pill: 'pill-rose',
+        title: 'Решение • Повторение 2 (НЕ через C)',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        matrix: [
+          [null, 4,    3,    9,    null, null],
+          [4,    null, 2,    null, 7,    null],
+          [3,    2,    null, 4,    5,    null],
+          [9,    null, 4,    null, null, 3   ],
+          [null, 7,    5,    null, null, 2   ],
+          [null, null, null, 3,    2,    null]
+        ],
+        highlight: 'C',
+        steps: [
+          'Пункт <strong>C</strong> исключён из маршрута.',
+          '<strong>A → D → F = 9 + 3 = 12</strong>; <strong>A → B → E → F = 4 + 7 + 2 = 13</strong>.',
+          'Ответ: <strong>12</strong>.'
+        ]
+      },
+      // 29
+      {
+        id: 29,
+        step: 'Шаг 4 • Задание №4 (Через пункт D)',
+        tag: 'Повторение 3 • Через пункт D (A → F)',
+        pill: 'pill-amber',
+        type: 'matrix_problem',
+        question: 'Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт D. Каждый пункт можно посетить только один раз.',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        matrix: [
+          [null, 2,    5,    null, null, null],
+          [2,    null, 2,    6,    8,    null],
+          [5,    2,    null, 3,    null, null],
+          [null, 6,    3,    null, 2,    7   ],
+          [null, 8,    null, 2,    null, 3   ],
+          [null, null, null, 7,    3,    null]
+        ],
+        highlight: 'D',
+        answer: '12',
+        steps: [
+          'Кратчайший путь <strong>A → D</strong>: <strong>A → B → C → D = 2 + 2 + 3 = 7</strong>.',
+          'Кратчайший путь <strong>D → F</strong>: <strong>D → E → F = 2 + 3 = 5</strong>.',
+          'Сумма длин двух участков: <strong>7 + 5 = 12</strong>.'
+        ]
+      },
+      // 30
+      {
+        id: 30,
+        step: 'Шаг 4 • Разбор Повторения 3',
+        tag: 'Разбор • Повторение 3 (Через D)',
+        pill: 'pill-amber',
+        title: 'Решение • Повторение 3 (Через D)',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        matrix: [
+          [null, 2,    5,    null, null, null],
+          [2,    null, 2,    6,    8,    null],
+          [5,    2,    null, 3,    null, null],
+          [null, 6,    3,    null, 2,    7   ],
+          [null, 8,    null, 2,    null, 3   ],
+          [null, null, null, 7,    3,    null]
+        ],
+        highlight: 'D',
+        steps: [
+          'Участок <strong>A → D</strong>: <strong>A → B → C → D = 7</strong>.',
+          'Участок <strong>D → F</strong>: <strong>D → E → F = 5</strong>.',
+          'Итого: <strong>7 + 5 = 12</strong>.'
+        ]
+      },
+      // 31
+      {
+        id: 31,
+        step: 'Итоги занятия',
+        title: 'Итоги 60-минутного занятия: что закрепили',
+        type: 'summary'
+      },
+      // 32
+      {
+        id: 32,
+        step: 'Домашнее задание и финал',
+        title: 'Отличная работа! Задания №9 и №4 освоены',
+        type: 'finale'
+      }
+    ];
+
+    /* ==========================================================================
+       СОСТОЯНИЕ ИНТЕРАКТИВНОГО ПОЛЯ, РАЗНОЦВЕТНОГО МАРКЕРА И НАВИГАЦИИ
+       ========================================================================== */
+    let currentIdx = 0;
+    let solutionShown = false;
+
+    // Состояние маркера
+    let markerEnabledOnSlide = false; // Включается кнопкой или клавишей M
+    let markerTool = 'pen';           // 'pen' | 'eraser'
+    let markerColor = '#4338ca';
+    let markerWidth = 4;
+    let markerBarOpen = true;
+
+    // Данные ввода по слайдам: { [slideId]: { weights: { [label]: number }, notes: string, tab: 'weights'|'notes' } }
+    const userInputs = {};
+    // Снимки холста по слайдам: { [slideId]: dataUrl }
+    const canvasSnapshots = {};
+    // История для «Отмены» по слайдам: { [slideId]: [dataUrl, ...] }
+    const canvasUndoStack = {};
+
+    // Ссылки на DOM-элементы
+    const slideCard = document.getElementById('slideCard');
+    const slideContent = document.getElementById('slideContent');
+    const stageCanvas = document.getElementById('stageCanvas');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const tocBtn = document.getElementById('tocBtn');
+    const tocDropdown = document.getElementById('tocDropdown');
+    const toggleMarkerBarBtn = document.getElementById('toggleMarkerBarBtn');
+    const toggleSolBtn = document.getElementById('toggleSolBtn');
+    const printBtn = document.getElementById('printBtn');
+    const markerToolbar = document.getElementById('markerToolbar');
+    const markerModeBtn = document.getElementById('markerModeBtn');
+    const markerModeIcon = document.getElementById('markerModeIcon');
+    const markerModeLabel = document.getElementById('markerModeLabel');
+    const customColorInput = document.getElementById('customColorInput');
+    const eraserBtn = document.getElementById('eraserBtn');
+    const undoBtn = document.getElementById('undoBtn');
+    const clearMarkerBtn = document.getElementById('clearMarkerBtn');
+    const footerStepText = document.getElementById('footerStepText');
+
+    function ensureSlideInput(slideId) {
+      if (!userInputs[slideId]) {
+        userInputs[slideId] = { weights: {}, notes: '', tab: 'weights' };
+      }
+      return userInputs[slideId];
+    }
+
+    function computeWeightsSum(slide, data) {
+      if (!slide.vertices || !slide.vertices.length) return 0;
+      return slide.vertices.reduce((acc, v) => {
+        const raw = data.weights[v];
+        const num = parseFloat(String(raw ?? '').replace(',', '.'));
+        return acc + (Number.isFinite(num) ? num : 0);
+      }, 0);
+    }
+
+    function renderWorkPanel(slide) {
+      const data = ensureSlideInput(slide.id);
+      const isWeightsTab = data.tab !== 'notes';
+      const sumVal = computeWeightsSum(slide, data);
+
+      const cellsHtml = (slide.vertices || []).map((v) => {
+        const val = data.weights[v] !== undefined ? data.weights[v] : '';
+        return `
+          <div class="weight-cell">
+            <label for="w_${slide.id}_${v}">${v}</label>
+            <input
+              id="w_${slide.id}_${v}"
+              type="text"
+              inputmode="numeric"
+              data-vertex="${v}"
+              value="${val}"
+              placeholder="0"
+            />
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="work-panel">
+          <div class="panel-tabs">
+            <span class="pill pill-indigo" style="padding:4px 10px; font-size:11px;">Рабочее поле</span>
+            <div class="tab-btns">
+              <button type="button" class="tab-btn ${isWeightsTab ? 'is-active' : ''}" data-tab="weights">Веса вершин</button>
+              <button type="button" class="tab-btn ${!isWeightsTab ? 'is-active' : ''}" data-tab="notes">Заметки</button>
+            </div>
+          </div>
+
+          <div id="tabWeightsView" class="${isWeightsTab ? '' : 'hidden'}" style="display:${isWeightsTab ? 'flex' : 'none'}; flex-direction:column; gap:10px; flex:1; justify-content:space-between;">
+            <div class="weights-grid">${cellsHtml}</div>
+            <div class="sum-bar">
+              <span>Сумма введённых весов:</span>
+              <strong id="weightsSumValue" class="tabular" style="color:var(--indigo-dark); font-size:15px;">${sumVal}</strong>
+            </div>
+          </div>
+
+          <div id="tabNotesView" class="${!isWeightsTab ? '' : 'hidden'}" style="display:${!isWeightsTab ? 'flex' : 'none'}; flex-direction:column; gap:8px; flex:1;">
+            <textarea
+              id="slideNotesInput"
+              class="notes-area"
+              placeholder="Записывай ход рассуждений, маршруты и промежуточные суммы..."
+            >${data.notes || ''}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlideHtml(slide) {
+      if (slide.type === 'route') {
+        return `
+          <div style="margin:auto 0; display:flex; flex-direction:column; gap:18px;">
+            <div class="slide-header">
+              <span class="pill pill-indigo">Маршрут индивидуального урока • 60 минут</span>
+              <span class="pill pill-emerald">ОГЭ Информатика • №9 и №4</span>
+            </div>
+            <h1 style="margin:0; font-size:28px; font-weight:800; line-height:1.2;">
+              Задание №9: Ориентированные графы + повторение Задания №4
+            </h1>
+            <p style="margin:0; color:var(--text-muted); font-size:15px;">
+              План часового занятия один на один: от базового подсчёта путей в графе до самостоятельного чек-поинта и закрепления весовых таблиц.
+            </p>
+            <div class="three-col">
+              <div class="info-card">
+                <span class="pill pill-indigo">0–20 мин • Шаг 1</span>
+                <h3>Теория и Уровень 1</h3>
+                <p>Разбираем 3 типа задач ФИПИ и решаем вместе 3 графа на 8 городов с пошаговой проверкой.</p>
+              </div>
+              <div class="info-card">
+                <span class="pill pill-emerald">20–45 мин • Шаги 2–3</span>
+                <h3>Практика и чек-поинт</h3>
+                <p>Уровень 2 (9 городов с комментариями вслух) и Уровень 3 (11 городов самостоятельно).</p>
+              </div>
+              <div class="info-card">
+                <span class="pill pill-amber">45–60 мин • Шаг 4 и итоги</span>
+                <h3>Повторение №4 и итоги</h3>
+                <p>Кратчайшие пути по таблицам смежности (прямой путь, без пункта, через пункт) и итоги урока.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'theory') {
+        return `
+          <div style="margin:auto 0; display:flex; flex-direction:column; gap:18px;">
+            <div class="slide-header">
+              <span class="pill pill-indigo">Опорная шпаргалка • Задание №9</span>
+              <span class="text-soft" style="font-size:12px; color:var(--text-soft);">Движение строго по стрелкам</span>
+            </div>
+            <h2 style="margin:0; font-size:24px; font-weight:800;">Три типа задач в ориентированном графе</h2>
+            <div class="three-col">
+              <div class="info-card" style="border-color:#c7d2fe; background:#f8faff;">
+                <span class="pill pill-indigo">Тип 1 • Базовый</span>
+                <h3>Пути из начала в конец</h3>
+                <ul>
+                  <li>У стартовой вершины ставим <strong>1</strong>.</li>
+                  <li>Число в каждой следующей вершине равно <strong>сумме чисел</strong> вершин, из которых в неё ведут стрелки.</li>
+                </ul>
+              </div>
+              <div class="info-card" style="border-color:#fde68a; background:#fffdf7;">
+                <span class="pill pill-amber">Тип 2 • Через город X</span>
+                <h3>Обязательный пункт X</h3>
+                <ul>
+                  <li>Находим пути от старта до <strong>X</strong> и от <strong>X</strong> до финиша.</li>
+                  <li>Лишние обходы, не проходящие через X, не учитываем.</li>
+                </ul>
+              </div>
+              <div class="info-card" style="border-color:#fecdd3; background:#fffafa;">
+                <span class="pill pill-rose">Тип 3 • НЕ через город Y</span>
+                <h3>Запрещённый пункт Y</h3>
+                <ul>
+                  <li>Сразу вычёркиваем город <strong>Y</strong> и все стрелки, входящие в него или выходящие из него.</li>
+                  <li>Остальной граф считаем как обычно.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'step_intro') {
+        return `
+          <div style="margin:auto 0; padding:24px 12px; text-align:center; max-width:720px; margin-inline:auto; display:flex; flex-direction:column; align-items:center; gap:14px;">
+            <span class="pill ${slide.pill || 'pill-indigo'}">${slide.step}</span>
+            <h2 style="margin:0; font-size:28px; font-weight:800; line-height:1.25;">${slide.title}</h2>
+            <p style="margin:0; font-size:15.5px; color:var(--text-muted);">${slide.subtitle}</p>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'graph_problem') {
+        const stepsHtml = slide.steps.map((s) => `<li>${s}</li>`).join('');
+        return `
+          <div class="slide-header">
+            <span class="pill ${slide.pill || 'pill-indigo'}">${slide.tag}</span>
+            <span style="font-size:12px; color:var(--text-soft); font-weight:700;">${slide.step}</span>
+          </div>
+          <p class="question-text">${slide.question}</p>
+          <div class="two-col">
+            ${renderGraphSvg(slide.graph)}
+            ${renderWorkPanel(slide)}
+          </div>
+          <div id="inlineSolution" class="solution-box ${solutionShown ? '' : 'hidden'}">
+            <div class="solution-head">
+              <strong style="color:var(--emerald-dark); font-size:14px;">Пошаговый разбор</strong>
+              <span class="answer-chip">ОТВЕТ: ${slide.answer}</span>
+            </div>
+            <ul class="step-list">${stepsHtml}</ul>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'matrix_problem') {
+        const stepsHtml = slide.steps.map((s) => `<li>${s}</li>`).join('');
+        return `
+          <div class="slide-header">
+            <span class="pill ${slide.pill || 'pill-indigo'}">${slide.tag}</span>
+            <span style="font-size:12px; color:var(--text-soft); font-weight:700;">${slide.step}</span>
+          </div>
+          <p class="question-text">${slide.question}</p>
+          <div class="two-col two-col-equal">
+            <div class="graph-box">
+              ${renderMatrixHtml(slide.labels, slide.matrix, slide.highlight)}
+              <span style="font-size:12px; color:var(--text-soft);">Пустая клетка или «—» означает отсутствие прямой дороги.</span>
+            </div>
+            ${renderWorkPanel(slide)}
+          </div>
+          <div id="inlineSolution" class="solution-box ${solutionShown ? '' : 'hidden'}">
+            <div class="solution-head">
+              <strong style="color:var(--emerald-dark); font-size:14px;">Проверка маршрутов</strong>
+              <span class="answer-chip">ОТВЕТ: ${slide.answer}</span>
+            </div>
+            <ul class="step-list">${stepsHtml}</ul>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'matrix_solution') {
+        const cards = slide.steps.map((st, idx) => `
+          <div class="step-card-item">
+            <span class="step-num">${idx + 1}</span>
+            <div>${st}</div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="slide-header">
+            <span class="pill ${slide.pill || 'pill-emerald'}">${slide.tag}</span>
+            <span class="answer-chip">ОТВЕТ: ${slide.answer}</span>
+          </div>
+          <h2 style="margin:0; font-size:21px; font-weight:800;">${slide.title}</h2>
+          <div class="two-col two-col-equal">
+            <div class="graph-box">
+              ${renderMatrixHtml(slide.labels, slide.matrix, slide.highlight)}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+              ${cards}
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'summary') {
+        return `
+          <div style="margin:auto 0; display:flex; flex-direction:column; gap:18px;">
+            <div class="slide-header">
+              <span class="pill pill-emerald">Итоги урока • Чек-лист</span>
+              <span style="font-size:12px; color:var(--text-soft);">60 минут • 1-на-1</span>
+            </div>
+            <h2 style="margin:0; font-size:24px; font-weight:800;">Что мы отработали сегодня</h2>
+            <div class="two-col two-col-equal">
+              <div class="info-card">
+                <span class="pill pill-indigo">Задание №9</span>
+                <h3>Ориентированные графы</h3>
+                <ul>
+                  <li>Базовый подсчёт путей суммированием входящих стрелок.</li>
+                  <li>Маршруты через обязательный город и с исключением запрещённого города.</li>
+                  <li>Контроль внимательности на схемах из 8, 9 и 11 городов.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <span class="pill pill-amber">Задание №4</span>
+                <h3>Таблицы смежности</h3>
+                <ul>
+                  <li>Построение графа по таблице расстояний и перебор маршрутов.</li>
+                  <li>Поиск кратчайшего пути мимо указанного пункта и через заданный пункт.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 32: Финал
+      return `
+        <div style="margin:auto 0; padding:24px 12px; text-align:center; max-width:680px; margin-inline:auto; display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <div style="width:56px; height:56px; border-radius:16px; background:var(--emerald-soft); color:var(--emerald-dark); font-size:28px; font-weight:800; display:grid; place-items:center;">✓</div>
+          <h2 style="margin:0; font-size:28px; font-weight:800;">Отличная работа на уроке!</h2>
+          <p style="margin:0; font-size:15.5px; color:var(--text-muted);">
+            Все прототипы Задания №9 и ключевые сценарии Задания №4 разобраны. Дома закрепи решение в рабочем листе и проверь себя по шагам разбора.
+          </p>
+        </div>
+      `;
+    }
+
+    // Универсальный рендер для слайдов пошагового разбора графов (5, 7, 9, 12, 14, 16, 19, 21, 23)
+    function renderGenericGraphSolution(slide) {
+      const cards = slide.steps.map((st, idx) => `
+        <div class="step-card-item">
+          <span class="step-num">${idx + 1}</span>
+          <div>${st}</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="slide-header">
+          <span class="pill ${slide.pill || 'pill-emerald'}">${slide.tag}</span>
+          <span class="answer-chip">ОТВЕТ: ${slide.answer}</span>
+        </div>
+        <h2 style="margin:0; font-size:21px; font-weight:800;">${slide.title}</h2>
+        <div class="two-col">
+          ${renderGraphSvg(slide.graph)}
+          <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       ЛОГИКА РАЗНОЦВЕТНОГО МАРКЕРА И ЛАСТИКА ПОВЕРХ СЛАЙДА
+       ========================================================================== */
+    function fitOverlayCanvas() {
+      const slide = SLIDES[currentIdx];
+      const rect = slideCard.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const prevSnap = canvasSnapshots[slide.id];
+      stageCanvas.width = Math.round(rect.width);
+      stageCanvas.height = Math.round(rect.height);
+
+      if (prevSnap) {
+        const img = new Image();
+        img.onload = () => {
+          const ctx = stageCanvas.getContext('2d');
+          ctx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
+          ctx.drawImage(img, 0, 0, stageCanvas.width, stageCanvas.height);
+        };
+        img.src = prevSnap;
+      }
+    }
+
+    function recordUndoSnapshot(slideId) {
+      if (stageCanvas.width === 0 || stageCanvas.height === 0) return;
+      try {
+        const snap = stageCanvas.toDataURL();
+        if (!canvasUndoStack[slideId]) canvasUndoStack[slideId] = [];
+        const stack = canvasUndoStack[slideId];
+        if (stack[stack.length - 1] !== snap) {
+          stack.push(snap);
+          if (stack.length > 30) stack.shift();
+        }
+        canvasSnapshots[slideId] = snap;
+      } catch (err) {
+        // Игнорируем ошибку безопасности холста при экспорте
+      }
+    }
+
+    function updateMarkerUi() {
+      stageCanvas.classList.toggle('is-live', markerEnabledOnSlide);
+      stageCanvas.classList.toggle('cursor-pen', markerTool === 'pen');
+      stageCanvas.classList.toggle('cursor-eraser', markerTool === 'eraser');
+
+      if (markerEnabledOnSlide) {
+        markerModeBtn.className = markerTool === 'eraser'
+          ? 'btn btn-active-eraser'
+          : 'btn btn-active-marker';
+        markerModeBtn.style.padding = '6px 11px';
+        markerModeBtn.style.fontSize = '12px';
+        markerModeIcon.textContent = markerTool === 'eraser' ? '🧽' : '🖍️';
+        markerModeLabel.textContent = markerTool === 'eraser'
+          ? 'Ластик по слайду: ВКЛ (M)'
+          : 'Маркер по слайду: ВКЛ (M)';
+      } else {
+        markerModeBtn.className = 'btn btn-primary';
+        markerModeBtn.style.padding = '6px 11px';
+        markerModeBtn.style.fontSize = '12px';
+        markerModeIcon.textContent = '✏️';
+        markerModeLabel.textContent = 'Маркер по слайду: ВЫКЛ (M)';
+      }
+
+      eraserBtn.classList.toggle('btn-active-eraser', markerTool === 'eraser');
+    }
+
+    function setMarkerColor(hex) {
+      markerColor = hex;
+      markerTool = 'pen';
+      customColorInput.value = hex;
+      document.querySelectorAll('.color-btn').forEach((btn) => {
+        const match = (btn.dataset.color || '').toLowerCase() === hex.toLowerCase();
+        btn.classList.toggle('is-selected', match);
+      });
+      updateMarkerUi();
+    }
+
+    let isDrawingStroke = false;
+    let lastPoint = null;
+
+    function getCanvasPoint(evt) {
+      const rect = stageCanvas.getBoundingClientRect();
+      const touch = evt.touches && evt.touches[0] ? evt.touches[0] : (evt.changedTouches && evt.changedTouches[0] ? evt.changedTouches[0] : null);
+      const cx = touch ? touch.clientX : evt.clientX;
+      const cy = touch ? touch.clientY : evt.clientY;
+      return { x: cx - rect.left, y: cy - rect.top };
+    }
+
+    stageCanvas.addEventListener('mousedown', (evt) => {
+      if (!markerEnabledOnSlide || evt.button !== 0) return;
+      evt.preventDefault();
+      recordUndoSnapshot(SLIDES[currentIdx].id);
+      isDrawingStroke = true;
+      lastPoint = getCanvasPoint(evt);
+    });
+
+    stageCanvas.addEventListener('mousemove', (evt) => {
+      if (!isDrawingStroke || !markerEnabledOnSlide) return;
+      evt.preventDefault();
+      const pt = getCanvasPoint(evt);
+      const ctx = stageCanvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (markerTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = Math.max(18, markerWidth * 5);
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = markerColor;
+        ctx.lineWidth = markerWidth;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(lastPoint.x, lastPoint.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+      lastPoint = pt;
+    });
+
+    function finishCanvasStroke() {
+      if (!isDrawingStroke) return;
+      isDrawingStroke = false;
+      lastPoint = null;
+      try {
+        canvasSnapshots[SLIDES[currentIdx].id] = stageCanvas.toDataURL();
+      } catch (err) {
+        // Безопасный пропуск
+      }
+    }
+
+    window.addEventListener('mouseup', finishCanvasStroke);
+
+    stageCanvas.addEventListener('touchstart', (evt) => {
+      if (!markerEnabledOnSlide) return;
+      evt.preventDefault();
+      recordUndoSnapshot(SLIDES[currentIdx].id);
+      isDrawingStroke = true;
+      lastPoint = getCanvasPoint(evt);
+    }, { passive: false });
+
+    stageCanvas.addEventListener('touchmove', (evt) => {
+      if (!isDrawingStroke || !markerEnabledOnSlide) return;
+      evt.preventDefault();
+      const pt = getCanvasPoint(evt);
+      const ctx = stageCanvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (markerTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = Math.max(18, markerWidth * 5);
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = markerColor;
+        ctx.lineWidth = markerWidth;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(lastPoint.x, lastPoint.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+      lastPoint = pt;
+    }, { passive: false });
+
+    window.addEventListener('touchend', finishCanvasStroke);
+
+    /* ==========================================================================
+       НАВИГАЦИЯ, ОГЛАВЛЕНИЕ И ПРИВЯЗКА СОБЫТИЙ СЛАЙДА
+       ========================================================================== */
+    function buildTocMenu() {
+      let currentStepLabel = '';
+      const parts = [];
+
+      SLIDES.forEach((s, idx) => {
+        if (s.step !== currentStepLabel) {
+          currentStepLabel = s.step;
+          parts.push(`<div class="toc-step-header">${currentStepLabel}</div>`);
+        }
+        const label = s.tag || s.title || `Слайд ${s.id}`;
+        parts.push(`
+          <button type="button" class="toc-item ${idx === currentIdx ? 'is-current' : ''}" data-go="${idx}">
+            <span><strong>${s.id}.</strong> ${label}</span>
+          </button>
+        `);
+      });
+
+      tocDropdown.innerHTML = parts.join('');
+      tocDropdown.querySelectorAll('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goSlide(Number(btn.dataset.go));
+          tocDropdown.classList.add('hidden');
+        });
+      });
+    }
+
+    function bindProblemHandlers(slide) {
+      const hasSol = slide.type === 'graph_problem' || slide.type === 'matrix_problem';
+      toggleSolBtn.disabled = !hasSol;
+      toggleSolBtn.textContent = solutionShown ? 'Скрыть разбор' : 'Показать разбор';
+
+      if (!hasSol) return;
+
+      const data = ensureSlideInput(slide.id);
+
+      // Переключение вкладок «Веса вершин» / «Заметки»
+      slideContent.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          data.tab = btn.dataset.tab;
+          renderSlide();
+        });
+      });
+
+      // Ввод весов вершин и пересчёт суммы
+      slideContent.querySelectorAll('.weight-cell input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const vKey = inp.dataset.vertex;
+          data.weights[vKey] = inp.value;
+          const sumEl = document.getElementById('weightsSumValue');
+          if (sumEl) {
+            sumEl.textContent = String(computeWeightsSum(slide, data));
+          }
+        });
+      });
+
+      // Ввод заметок
+      const notesEl = document.getElementById('slideNotesInput');
+      if (notesEl) {
+        notesEl.addEventListener('input', () => {
+          data.notes = notesEl.value;
+        });
+      }
+    }
+
+    function renderSlide() {
+      const slide = SLIDES[currentIdx];
+      const isGraphSol = slide.type === 'graph_solution';
+
+      slideContent.innerHTML = isGraphSol ? renderGenericGraphSolution(slide) : renderSlideHtml(slide);
+
+      slideCounter.textContent = `${currentIdx + 1} / ${SLIDES.length}`;
+      progressFill.style.width = `${(((currentIdx + 1) / SLIDES.length) * 100).toFixed(2)}%`;
+      footerStepText.textContent = `${slide.step} • Слайд ${slide.id} из ${SLIDES.length}`;
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === SLIDES.length - 1;
+
+      bindProblemHandlers(slide);
+      buildTocMenu();
+      fitOverlayCanvas();
+      updateMarkerUi();
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      currentIdx = idx;
+      solutionShown = false;
+      renderSlide();
+    }
+
+    // Кнопки навигации и действий
+    prevBtn.addEventListener('click', () => goSlide(currentIdx - 1));
+    nextBtn.addEventListener('click', () => goSlide(currentIdx + 1));
+
+    tocBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tocDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!tocDropdown.contains(e.target) && e.target !== tocBtn) {
+        tocDropdown.classList.add('hidden');
+      }
+    });
+
+    toggleSolBtn.addEventListener('click', () => {
+      solutionShown = !solutionShown;
+      const box = document.getElementById('inlineSolution');
+      if (box) {
+        box.classList.toggle('hidden', !solutionShown);
+      }
+      toggleSolBtn.textContent = solutionShown ? 'Скрыть разбор' : 'Показать разбор';
+    });
+
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Управление панелью и режимом разноцветного маркера
+    toggleMarkerBarBtn.addEventListener('click', () => {
+      markerBarOpen = !markerBarOpen;
+      markerToolbar.classList.toggle('hidden', !markerBarOpen);
+    });
+
+    markerModeBtn.addEventListener('click', () => {
+      markerEnabledOnSlide = !markerEnabledOnSlide;
+      updateMarkerUi();
+    });
+
+    document.querySelectorAll('.color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.color) {
+          setMarkerColor(btn.dataset.color);
+          markerEnabledOnSlide = true;
+          updateMarkerUi();
+        }
+      });
+    });
+
+    customColorInput.addEventListener('input', (e) => {
+      setMarkerColor(e.target.value);
+      markerEnabledOnSlide = true;
+      updateMarkerUi();
+    });
+
+    document.querySelectorAll('.width-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const w = Number(btn.dataset.width);
+        if (Number.isFinite(w) && w > 0) {
+          markerWidth = w;
+          document.querySelectorAll('.width-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        }
+      });
+    });
+
+    eraserBtn.addEventListener('click', () => {
+      markerTool = markerTool === 'eraser' ? 'pen' : 'eraser';
+      markerEnabledOnSlide = true;
+      updateMarkerUi();
+    });
+
+    undoBtn.addEventListener('click', () => {
+      const slideId = SLIDES[currentIdx].id;
+      const stack = canvasUndoStack[slideId];
+      if (!stack || !stack.length) return;
+      const prev = stack.pop();
+      canvasSnapshots[slideId] = prev;
+      const img = new Image();
+      img.onload = () => {
+        const ctx = stageCanvas.getContext('2d');
+        ctx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
+        ctx.drawImage(img, 0, 0, stageCanvas.width, stageCanvas.height);
+      };
+      img.src = prev;
+    });
+
+    clearMarkerBtn.addEventListener('click', () => {
+      const slideId = SLIDES[currentIdx].id;
+      delete canvasSnapshots[slideId];
+      delete canvasUndoStack[slideId];
+      const ctx = stageCanvas.getContext('2d');
+      ctx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
+    });
+
+    // Горячие клавиши
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+
+      if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') {
+        e.preventDefault();
+        markerEnabledOnSlide = !markerEnabledOnSlide;
+        updateMarkerUi();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goSlide(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goSlide(currentIdx - 1);
+      }
+    });
+
+    window.addEventListener('resize', fitOverlayCanvas);
+
+    // Инициализация первого слайда
+    renderSlide();
+  </script>
+</body>
+</html>
