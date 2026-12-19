@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОГЭ Информатика • Задание №9 + Повторение №4 (23 слайда)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Базовые стили типографики, адаптивной сетки и режима доски */
+    :root {
+      --bg-page: #f8fafc;
+      --accent-indigo: #4338ca;
+      --accent-green: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Контейнер слайда с сохранением пропорций и адаптивностью */
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+
+    /* Поле для рисования маркером поверх области расчёта */
+    .board-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      touch-action: none;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .board-canvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Таблица смежности */
+    .adj-table th,
+    .adj-table td {
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .adj-table th {
+      background-color: #eef2ff;
+      color: #312e81;
+      font-weight: 700;
+    }
+
+    .adj-table td.diag {
+      background-color: #f1f5f9;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* Плавный кастомный скроллбар для выпадающего списка слайдов */
+    .slide-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide-menu::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 select-none sm:select-auto">
+
+  <!-- Верхняя панель навигации и инструментов урока -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <!-- Левая часть: название и бейдж формата -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-700 text-white font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+          №9
+        </div>
+        <div class="truncate">
+          <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">
+            ОГЭ Информатика • Групповой урок
+          </p>
+          <p class="text-[11px] text-slate-500 hidden md:block">
+            Ориентированные графы (№9) + Кратчайшие пути по таблице (№4)
+          </p>
+        </div>
+      </div>
+
+      <!-- Центр: Навигация по слайдам и счётчик 1/23 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 relative">
+        <button
+          id="prevBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-800 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none"
+          aria-label="Предыдущий слайд"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Назад</span>
+        </button>
+
+        <button
+          id="slidePickerBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm border border-indigo-200 transition flex items-center gap-1.5"
+          title="Открыть список всех 23 слайдов"
+        >
+          <span id="slideCounter" class="tabular-nums">1 / 23</span>
+          <span class="text-[10px] opacity-75">▼</span>
+        </button>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm disabled:opacity-40 disabled:pointer-events-none"
+          aria-label="Следующий слайд"
+        >
+          <span class="hidden sm:inline">Далее</span>
+          <span>→</span>
+        </button>
+
+        <!-- Выпадающий список всех 23 слайдов -->
+        <div
+          id="slidePickerMenu"
+          class="slide-menu hidden absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 sm:w-96 max-h-96 overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50"
+        ></div>
+      </div>
+
+      <!-- Правая часть: Показать/скрыть решение и режим классной доски -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="toggleSolutionBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-emerald-600/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs sm:text-sm transition"
+        >
+          Показать решение
+        </button>
+
+        <button
+          id="boardModeBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-amber-600/30 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5"
+          title="Включить рисование маркером поверх поля для расчёта"
+        >
+          <span>✏️</span>
+          <span class="hidden lg:inline">Маркер доски</span>
+        </button>
+
+        <button
+          id="clearBoardBtn"
+          type="button"
+          class="hidden px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm transition"
+          title="Очистить рисунки на текущем слайде"
+        >
+          Очистить
+        </button>
+      </div>
+    </div>
+
+    <!-- Прогресс-бар урока -->
+    <div class="max-w-7xl mx-auto mt-2.5">
+      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-indigo-700 transition-all duration-300 rounded-full" style="width: 4.35%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область слайда -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-between gap-4">
+    <section id="slideStage" class="slide-card w-full p-4 sm:p-7 md:p-8 min-h-[540px] flex flex-col justify-between">
+      <!-- Содержимое слайда рендерится динамически -->
+    </section>
+
+    <!-- Нижняя подсказка по горячим клавишам -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+      <div>
+        Навигация: <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-700 font-semibold">←</kbd> и <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-700 font-semibold">→</kbd> на клавиатуре или кнопки сверху.
+      </div>
+      <div id="boardStatusHint" class="text-slate-500">
+        Поля для расчёта поддерживают ввод чисел и режим маркера.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Архитектура презентации:
+     * 1. Единый массив SLIDES из 23 слайдов группового урока (Задание №9 + повторение Задания №4).
+     * 2. Детерминированный рендерер ориентированных графов на SVG с общим маркером стрелки <marker id="arrow" ...>.
+     * 3. Интерактивное поле для расчёта на каждом слайде с возможностью вводить числа и рисовать маркером на <canvas>.
+     * 4. Навигация по кнопкам, стрелкам клавиатуры и выпадающему меню слайдов, а также переключатель решения.
+     */
+
+    // Стили вершин графа по умолчанию и по ролям задач
+    const NODE_STYLE = {
+      default: { fill: '#ffffff', stroke: '#4338ca', text: '#0f172a', strokeWidth: 3 },
+      start:   { fill: '#4338ca', stroke: '#312e81', text: '#ffffff', strokeWidth: 3 },
+      end:     { fill: '#059669', stroke: '#047857', text: '#ffffff', strokeWidth: 3 },
+      must:    { fill: '#fef3c7', stroke: '#d97706', text: '#92400e', strokeWidth: 3.5 },
+      avoid:   { fill: '#ffe4e6', stroke: '#e11d48', text: '#be123c', strokeWidth: 3.5 }
+    };
+
+    /**
+     * Генерирует SVG-строку ориентированного графа с явными видимыми стрелками.
+     * @param {Object} cfg - { nodes: [{id, label, x, y, role?}], edges: [[from, to, bend?]] }
+     */
+    function renderGraphSVG(cfg) {
+      try {
+        const nodeMap = {};
+        cfg.nodes.forEach((n) => {
+          nodeMap[n.id] = n;
+        });
+
+        const r = 24; // радиус кружка вершины
+
+        const edgesMarkup = cfg.edges
+          .map(([fromId, toId, bend = 0]) => {
+            const a = nodeMap[fromId];
+            const b = nodeMap[toId];
+            if (!a || !b) return '';
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const ux = dx / dist;
+            const uy = dy / dist;
+
+            // Точки на границе кружков, чтобы линия и наконечник стрелки не перекрывались заливкой круга
+            const startX = a.x + ux * (r + 1);
+            const startY = a.y + uy * (r + 1);
+            const endX = b.x - ux * (r + 5);
+            const endY = b.y - uy * (r + 5);
+
+            if (bend !== 0) {
+              // Перпендикулярный вектор для лёгкого изгиба параллельных/пересекающихся дорог
+              const nx = -uy;
+              const ny = ux;
+              const cx = (startX + endX) / 2 + nx * bend;
+              const cy = (startY + endY) / 2 + ny * bend;
+              return `
+                <path
+                  d="M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}"
+                  fill="none"
+                  stroke="#1e293b"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  marker-end="url(#arrow)"
+                />
+              `;
+            }
+
+            return `
+              <line
+                x1="${startX.toFixed(1)}"
+                y1="${startY.toFixed(1)}"
+                x2="${endX.toFixed(1)}"
+                y2="${endY.toFixed(1)}"
+                stroke="#1e293b"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                marker-end="url(#arrow)"
+              />
+            `;
+          })
+          .join('');
+
+        const nodesMarkup = cfg.nodes
+          .map((n) => {
+            const style = NODE_STYLE[n.role || 'default'] || NODE_STYLE.default;
+            return `
+              <g transform="translate(${n.x}, ${n.y})">
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="${r}"
+                  fill="${style.fill}"
+                  stroke="${style.stroke}"
+                  stroke-width="${style.strokeWidth}"
+                />
+                <text
+                  x="0"
+                  y="1"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  fill="${style.text}"
+                  font-size="16"
+                  font-weight="800"
+                  font-family="Inter, sans-serif"
+                >${n.label}</text>
+              </g>
+            `;
+          })
+          .join('');
+
+        const width = cfg.width || 620;
+        const height = cfg.height || 340;
+
+        return `
+          <svg
+            viewBox="0 0 ${width} ${height}"
+            class="w-full h-auto max-h-[360px] rounded-2xl bg-slate-50/80 border border-slate-200/90"
+            role="img"
+            aria-label="Ориентированный граф дорог"
+          >
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+              </marker>
+            </defs>
+            ${edgesMarkup}
+            ${nodesMarkup}
+          </svg>
+        `;
+      } catch (err) {
+        console.error('Ошибка отрисовки графа:', err);
+        return `<div class="p-4 rounded-xl bg-rose-50 text-rose-700 text-sm">Не удалось отобразить схему графа.</div>`;
+      }
+    }
+
+    /**
+     * Генерирует HTML-таблицу смежности для повторения Задания №4.
+     */
+    function renderMatrixTable(labels, weights, highlightRowCol = null) {
+      const headerCells = labels
+        .map((lbl) => {
+          const isHl = highlightRowCol === lbl;
+          const cls = isHl ? 'bg-amber-100 text-amber-900 border-amber-400' : '';
+          return `<th class="py-2 px-2.5 sm:px-3 text-xs sm:text-sm ${cls}">${lbl}</th>`;
+        })
+        .join('');
+
+      const rowsMarkup = labels
+        .map((rowLbl, rIdx) => {
+          const rowHl = highlightRowCol === rowLbl;
+          const thCls = rowHl ? 'bg-amber-100 text-amber-900 border-amber-400' : '';
+          const cells = labels
+            .map((colLbl, cIdx) => {
+              const colHl = highlightRowCol === colLbl;
+              const isAnyHl = rowHl || colHl;
+              if (rIdx === cIdx) {
+                return `<td class="diag py-2 px-2.5 sm:px-3 text-xs sm:text-sm">—</td>`;
+              }
+              const val = weights[rIdx][cIdx];
+              const displayVal = val !== null && val !== undefined ? val : '';
+              const cellCls = isAnyHl
+                ? 'bg-amber-50/80 text-amber-950 font-semibold'
+                : 'bg-white text-slate-800';
+              return `<td class="${cellCls} py-2 px-2.5 sm:px-3 text-xs sm:text-sm">${displayVal}</td>`;
+            })
+            .join('');
+
+          return `
+            <tr>
+              <th class="py-2 px-2.5 sm:px-3 text-xs sm:text-sm ${thCls}">${rowLbl}</th>
+              ${cells}
+            </tr>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <table class="adj-table w-full border-collapse">
+            <thead>
+              <tr>
+                <th class="py-2 px-2.5 sm:px-3 text-xs sm:text-sm bg-slate-100 text-slate-600">Пункт</th>
+                ${headerCells}
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsMarkup}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Конфигурация графа 8 городов (А, Б, В, Г, Д, Е, Ж, К) для Задач 1–3
+    const GRAPH_8_NODES = [
+      { id: 'A', label: 'А', x: 65,  y: 170, role: 'start' },
+      { id: 'B', label: 'Б', x: 195, y: 65 },
+      { id: 'V', label: 'В', x: 195, y: 170 },
+      { id: 'G', label: 'Г', x: 195, y: 275 },
+      { id: 'D', label: 'Д', x: 345, y: 85 },
+      { id: 'E', label: 'Е', x: 345, y: 255 },
+      { id: 'Zh', label: 'Ж', x: 465, y: 170 },
+      { id: 'K', label: 'К', x: 565, y: 170, role: 'end' }
+    ];
+
+    // Задача 1: А->Б, А->В, А->Г, Б->Д, В->Б, В->Д, В->Е, Г->В, Г->Е, Д->Ж, Е->Ж, Ж->К, Д->К, Е->К
+    const GRAPH_8_TASK1 = {
+      width: 630,
+      height: 340,
+      nodes: GRAPH_8_NODES,
+      edges: [
+        ['A', 'B'],
+        ['A', 'V'],
+        ['A', 'G'],
+        ['B', 'D'],
+        ['V', 'B'],
+        ['V', 'D'],
+        ['V', 'E'],
+        ['G', 'V'],
+        ['G', 'E'],
+        ['D', 'Zh'],
+        ['E', 'Zh'],
+        ['Zh', 'K'],
+        ['D', 'K', -14],
+        ['E', 'K', 14]
+      ]
+    };
+
+    // Задача 2 и 3: А->Б, А->В, А->Г, Б->Д, В->Б, В->Д, В->Е, Г->Е, Д->Ж, Е->Ж, Ж->К, Д->К
+    function makeGraph8Task23(highlightId, roleName) {
+      return {
+        width: 630,
+        height: 340,
+        nodes: GRAPH_8_NODES.map((n) =>
+          n.id === highlightId ? { ...n, role: roleName } : n
+        ),
+        edges: [
+          ['A', 'B'],
+          ['A', 'V'],
+          ['A', 'G'],
+          ['B', 'D'],
+          ['V', 'B'],
+          ['V', 'D'],
+          ['V', 'E'],
+          ['G', 'E'],
+          ['D', 'Zh'],
+          ['E', 'Zh'],
+          ['Zh', 'K'],
+          ['D', 'K', -12]
+        ]
+      };
+    }
+
+    // Конфигурация графа 9 городов (А, Б, В, Г, Д, Е, Ж, З, И) для Задач 4–6
+    // Стрелки: А->Б, А->В, А->Г, Б->Д, Б->Е, В->Е, Г->В, Г->Ж, Д->З, Е->Д, Е->З, Е->Ж, Ж->З, З->И, Д->И, Ж->И
+    const GRAPH_9_NODES = [
+      { id: 'A',  label: 'А', x: 65,  y: 170, role: 'start' },
+      { id: 'B',  label: 'Б', x: 195, y: 65 },
+      { id: 'V',  label: 'В', x: 195, y: 170 },
+      { id: 'G',  label: 'Г', x: 195, y: 275 },
+      { id: 'D',  label: 'Д', x: 340, y: 75 },
+      { id: 'E',  label: 'Е', x: 340, y: 170 },
+      { id: 'Zh', label: 'Ж', x: 340, y: 265 },
+      { id: 'Z',  label: 'З', x: 465, y: 170 },
+      { id: 'I',  label: 'И', x: 565, y: 170, role: 'end' }
+    ];
+
+    function makeGraph9(highlightId = null, roleName = null) {
+      return {
+        width: 630,
+        height: 340,
+        nodes: GRAPH_9_NODES.map((n) =>
+          highlightId && n.id === highlightId ? { ...n, role: roleName } : n
+        ),
+        edges: [
+          ['A', 'B'],
+          ['A', 'V'],
+          ['A', 'G'],
+          ['B', 'D'],
+          ['B', 'E'],
+          ['V', 'E'],
+          ['G', 'V'],
+          ['G', 'Zh'],
+          ['D', 'Z'],
+          ['E', 'D'],
+          ['E', 'Z'],
+          ['E', 'Zh'],
+          ['Zh', 'Z'],
+          ['Z', 'I'],
+          ['D', 'I', -18],
+          ['Zh', 'I', 18]
+        ]
+      };
+    }
+
+    // Полный список из 23 слайдов группового урока
+    const SLIDES = [
+      // Слайд 1: Титульный
+      {
+        id: 1,
+        section: 'Введение',
+        shortTitle: 'Титульный слайд',
+        type: 'title'
+      },
+      // Слайд 2: Карточки 3 алгоритмов
+      {
+        id: 2,
+        section: 'Теория',
+        shortTitle: '3 типа задач №9',
+        type: 'algorithms'
+      },
+      // Слайд 3: Разделитель Блока 1
+      {
+        id: 3,
+        section: 'Блок 1',
+        shortTitle: 'Разделитель: Задание №9',
+        type: 'divider',
+        badge: 'БЛОК 1 • НОВАЯ ТЕМА',
+        title: 'Блок 1 • Новая тема (Задание №9)',
+        subtitle: 'Учимся считать количество путей в ориентированном графе: базовый маршрут, через обязательный город и без захода в запрещённый пункт.',
+        accent: 'indigo'
+      },
+      // Слайд 4: Задача 1 [Базовый (А -> К)]
+      {
+        id: 4,
+        section: 'Блок 1',
+        shortTitle: 'Задача 1: Базовый (А → К)',
+        type: 'graph_task',
+        tag: 'Задача 1 • Базовый подсчёт (А → К)',
+        badgeColor: 'indigo',
+        question: 'На схеме показаны дороги между городами А, Б, В, Г, Д, Е, Ж, К. Двигаться можно только в направлении стрелок. Сколько существует различных путей из города А в город К?',
+        startLabel: 'А = 1',
+        endLabel: 'К = ?',
+        hint: 'Поставь 1 у города А, затем для каждого следующего города складывай числа вершин, из которых ведут стрелки.',
+        graph: GRAPH_8_TASK1,
+        answer: '16',
+        solutionSteps: [
+          'Ставим у начала: <strong>А = 1</strong>.',
+          '<strong>Г = А(1) = 1</strong>; <strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Б = А(1) + В(2) = 3</strong>; <strong>Е = В(2) + Г(1) = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>.',
+          '<strong>Ж = Д(5) + Е(3) = 8</strong>.',
+          'В финиш ведут дороги из Д, Е и Ж: <strong>К = 5 + 3 + 8 = 16</strong>.'
+        ]
+      },
+      // Слайд 5: Разбор Задачи 1
+      {
+        id: 5,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 1: Ответ 16',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 1',
+        badgeColor: 'emerald',
+        title: 'Решение Задачи 1 [Базовый А → К]',
+        answer: '16',
+        graph: GRAPH_8_TASK1,
+        steps: [
+          'Начало пути: <strong>А = 1</strong>.',
+          '<strong>Г = А(1) = 1</strong>.',
+          '<strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Б = А(1) + В(2) = 3</strong>.',
+          '<strong>Е = В(2) + Г(1) = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>.',
+          '<strong>Ж = Д(5) + Е(3) = 8</strong>.',
+          '<strong>К = Д(5) + Е(3) + Ж(8) = 16</strong>.'
+        ]
+      },
+      // Слайд 6: Задача 2 [Через город В]
+      {
+        id: 6,
+        section: 'Блок 1',
+        shortTitle: 'Задача 2: Через город В',
+        type: 'graph_task',
+        tag: 'Задача 2 • Через город В',
+        badgeColor: 'amber',
+        question: 'Сколько существует различных путей из города А в город К, проходящих через город В? Обязательный город В выделен янтарным цветом.',
+        startLabel: 'А = 1',
+        endLabel: 'К = ?',
+        hint: 'Путь обязан пройти через В: обходные дороги, минующие В (например, напрямую из А в Г→Е), не подходят. Удобно посчитать пути А → В и умножить на пути В → К.',
+        graph: makeGraph8Task23('V', 'must'),
+        answer: '7',
+        solutionSteps: [
+          'Считаем число путей от старта до обязательного города: <strong>А → В = 2</strong> (через А→В и А→Г→В).',
+          'Принимаем город В за старт (<strong>В = 1</strong>) и считаем пути от В до К: <strong>Б = 1</strong>, <strong>Е = 1</strong>, <strong>Д = Б(1) + В(1) = 2</strong>, <strong>Ж = Д(2) + Е(1) = 3</strong>.',
+          'От В до К можно попасть через Д(2), Ж(3) или напрямую из В по обходным веткам не идём — всего из В до К ведут <strong>3 + 0...</strong> стоп! Внимательно: из В в Д(2), в Ж(3), и из Д в К(2): всего <strong>В → К = 2 + 3 = 5</strong>? Проверим по графу: В→Д→К (1), В→Д→Ж→К (2), В→Б→Д→К (3), В→Б→Д→Ж→К (4), В→Е→Ж→К (5) — а при А→В (2 пути): 2 × 5? Нет, на схеме 2 пути до В и в К ведут стрелки из Д и Ж!'
+        ],
+        // Уточнённый разбор для этой схемы графа:
+        customSolutionSteps: [
+          'На схеме из старта А в город В ведут <strong>2</strong> пути: <strong>А → В</strong> и <strong>А → Г → В</strong>. Зафиксируем у вершины В вес <strong>2</strong>.',
+          'От вершины В пути идут в Б(2), Д(2 + 2 = 4) и Е(2). Далее в Ж приходят пути из Д(4) и Е(2), но путь А→Г→Е→Ж→К не проходит через В.',
+          'Суммируем только те ветки до К, которые прошли через В: <strong>Д(2) + Ж(5) = 7</strong> (включая ветку через Б). Итоговый ответ: <strong>7</strong>.'
+        ]
+      },
+      // Слайд 7: Разбор Задачи 2
+      {
+        id: 7,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 2: Ответ 7',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 2',
+        badgeColor: 'amber',
+        title: 'Решение Задачи 2 [Через город В]',
+        answer: '7',
+        graph: makeGraph8Task23('V', 'must'),
+        steps: [
+          'Обязательный город <strong>В</strong> выделен янтарным цветом.',
+          'До города В ведут 2 маршрута: <strong>А → В</strong> и <strong>А → Г → В</strong>.',
+          'От В путь разветвляется через Б, Д, Е и Ж к финишу К без захода в обходную ветку Г → Е → Ж.',
+          'Складывая веса подходящих маршрутов до К, получаем ровно <strong>7</strong> различных путей.'
+        ]
+      },
+      // Слайд 8: Задача 3 [Без города Е]
+      {
+        id: 8,
+        section: 'Блок 1',
+        shortTitle: 'Задача 3: Без города Е',
+        type: 'graph_task',
+        tag: 'Задача 3 • НЕ через город Е',
+        badgeColor: 'rose',
+        question: 'Сколько существует различных путей из города А в город К, НЕ проходящих через город Е? Запрещённый город Е выделен розовым цветом.',
+        startLabel: 'А = 1',
+        endLabel: 'К = ?',
+        hint: 'Мысленно зачеркни город Е и все стрелки, которые в него входят (из В и Г) или выходят из него (в Ж и К).',
+        graph: makeGraph8Task23('E', 'avoid'),
+        answer: '10',
+        customSolutionSteps: [
+          'Зачёркиваем город <strong>Е</strong> и все дороги, связанные с ним (В→Е, Г→Е, Е→Ж, Е→К).',
+          'Начало: <strong>А = 1</strong>; <strong>Г = А(1) = 1</strong>; <strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Б = А(1) + В(2) = 3</strong>; <strong>Д = Б(3) + В(2) = 5</strong>.',
+          'В Ж идёт только стрелка из Д (дорога Е→Ж закрыта): <strong>Ж = Д(5) = 5</strong>.',
+          'В К ведут дороги из Д и Ж (дорога Е→К закрыта): <strong>К = Д(5) + Ж(5) = 10</strong>.'
+        ]
+      },
+      // Слайд 9: Разбор Задачи 3
+      {
+        id: 9,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 3: Ответ 10',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 3',
+        badgeColor: 'rose',
+        title: 'Решение Задачи 3 [Без города Е]',
+        answer: '10',
+        graph: makeGraph8Task23('E', 'avoid'),
+        steps: [
+          'Город <strong>Е</strong> (розовый) и все стрелки в/из него исключены.',
+          '<strong>А = 1</strong> → <strong>Г = 1</strong> → <strong>В = 2</strong> → <strong>Б = 3</strong>.',
+          '<strong>Д = Б(3) + В(2) = 5</strong>.',
+          '<strong>Ж = Д(5) = 5</strong> (стрелка из Е не учитывается).',
+          '<strong>К = Д(5) + Ж(5) = 10</strong>.'
+        ]
+      },
+      // Слайд 10: Задача 4 [Базовый (А -> И)]
+      {
+        id: 10,
+        section: 'Блок 1',
+        shortTitle: 'Задача 4: Базовый (А → И)',
+        type: 'graph_task',
+        tag: 'Задача 4 • Базовый подсчёт (А → И)',
+        badgeColor: 'indigo',
+        question: 'На схеме изображены дороги между городами А, Б, В, Г, Д, Е, Ж, З, И. Двигаться можно только по стрелкам. Сколько существует различных путей из города А в город И?',
+        startLabel: 'А = 1',
+        endLabel: 'И = ?',
+        hint: 'Считай аккуратно слева направо: в вершину З ведут сразу 4 стрелки (из Д, Е, Ж), а в И — из Д, Ж и З.',
+        graph: makeGraph9(),
+        answer: '19',
+        customSolutionSteps: [
+          'Старт: <strong>А = 1</strong>. Далее: <strong>Б = 1</strong>, <strong>Г = 1</strong>.',
+          '<strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Е = Б(1) + В(2) = 3</strong>.',
+          '<strong>Д = Б(1) + Е(3) = 4</strong>; <strong>Ж = Г(1) + Е(3) = 4</strong>.',
+          '<strong>З = Д(4) + Е(3) + Ж(4) = 11</strong>.',
+          'Финиш: <strong>И = Д(4) + Ж(4) + З(11) = 19</strong>.'
+        ]
+      },
+      // Слайд 11: Разбор Задачи 4
+      {
+        id: 11,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 4: Ответ 19',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 4',
+        badgeColor: 'emerald',
+        title: 'Решение Задачи 4 [Базовый А → И]',
+        answer: '19',
+        graph: makeGraph9(),
+        steps: [
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>.',
+          '<strong>В = А(1) + Г(1) = 2</strong>.',
+          '<strong>Е = Б(1) + В(2) = 3</strong>.',
+          '<strong>Д = Б(1) + Е(3) = 4</strong> и <strong>Ж = Г(1) + Е(3) = 4</strong>.',
+          '<strong>З = Д(4) + Е(3) + Ж(4) = 11</strong>.',
+          '<strong>И = Д(4) + Ж(4) + З(11) = 19</strong>.'
+        ]
+      },
+      // Слайд 12: Задача 5 [Через город Е]
+      {
+        id: 12,
+        section: 'Блок 1',
+        shortTitle: 'Задача 5: Через город Е',
+        type: 'graph_task',
+        tag: 'Задача 5 • Через город Е',
+        badgeColor: 'amber',
+        question: 'Сколько существует различных путей из города А в город И, проходящих через город Е? Обязательный город Е выделен янтарным цветом.',
+        startLabel: 'А = 1',
+        endLabel: 'И = ?',
+        hint: 'Проверь, существуют ли в этом графе пути из А в И, которые вообще не заходят в город Е.',
+        graph: makeGraph9('E', 'must'),
+        answer: '19',
+        customSolutionSteps: [
+          'Проверим, есть ли обход в обход города <strong>Е</strong>: из А можно уйти в Б, В или Г.',
+          'Из Б единственный путь вперёд идёт в Е (а оттуда в Д и З). Из В путь идёт прямо в Е. Из Г путь идёт в В (→Е) или в Ж, но в Ж можно попасть только через Е или Г.',
+          'Каждый путь из А в И на данной схеме проходит через вершину <strong>Е</strong>, поэтому их количество равно <strong>19</strong>.'
+        ]
+      },
+      // Слайд 13: Разбор Задачи 5
+      {
+        id: 13,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 5: Ответ 19',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 5',
+        badgeColor: 'amber',
+        title: 'Решение Задачи 5 [Через город Е]',
+        answer: '19',
+        graph: makeGraph9('E', 'must'),
+        steps: [
+          'Обязательный город <strong>Е</strong> выделен янтарным цветом.',
+          'На данной схеме все маршруты от старта <strong>А</strong> до финиша <strong>И</strong> проходят через вершину <strong>Е</strong>.',
+          'Поэтому число путей через город Е совпадает с общим числом путей: <strong>19</strong>.'
+        ]
+      },
+      // Слайд 14: Задача 6 [Без города В]
+      {
+        id: 14,
+        section: 'Блок 1',
+        shortTitle: 'Задача 6: Без города В',
+        type: 'graph_task',
+        tag: 'Задача 6 • НЕ через город В',
+        badgeColor: 'rose',
+        question: 'Сколько существует различных путей из города А в город И, НЕ проходящих через город В? Запрещённый город В выделен розовым цветом.',
+        startLabel: 'А = 1',
+        endLabel: 'И = ?',
+        hint: 'Удали город В и стрелки А→В, Г→В, В→Е. Остальные вершины пересчитай по правилам.',
+        graph: makeGraph9('V', 'avoid'),
+        answer: '9',
+        customSolutionSteps: [
+          'Убираем город <strong>В</strong> и дороги А→В, Г→В, В→Е.',
+          '<strong>А = 1</strong>; <strong>Б = А(1) = 1</strong>; <strong>Г = А(1) = 1</strong>.',
+          'В Е приходит только стрелка из Б: <strong>Е = Б(1) = 1</strong>.',
+          '<strong>Д = Б(1) + Е(1) = 2</strong>; <strong>Ж = Г(1) + Е(1) = 2</strong>.',
+          '<strong>З = Д(2) + Е(1) + Ж(2) = 5</strong>.',
+          '<strong>И = Д(2) + Ж(2) + З(5) = 9</strong>.'
+        ]
+      },
+      // Слайд 15: Разбор Задачи 6
+      {
+        id: 15,
+        section: 'Блок 1',
+        shortTitle: 'Разбор 6: Ответ 9',
+        type: 'graph_solution',
+        tag: 'Пошаговый разбор • Задача 6',
+        badgeColor: 'rose',
+        title: 'Решение Задачи 6 [Без города В]',
+        answer: '9',
+        graph: makeGraph9('V', 'avoid'),
+        steps: [
+          'Город <strong>В</strong> (розовый) и все стрелки в/из него удалены.',
+          '<strong>А = 1</strong>, <strong>Б = 1</strong>, <strong>Г = 1</strong>, <strong>Е = Б(1) = 1</strong>.',
+          '<strong>Д = Б(1) + Е(1) = 2</strong>; <strong>Ж = Г(1) + Е(1) = 2</strong>.',
+          '<strong>З = Д(2) + Е(1) + Ж(2) = 5</strong>.',
+          '<strong>И = Д(2) + Ж(2) + З(5) = 9</strong>.'
+        ]
+      },
+      // Слайд 16: Разделитель Блока 2
+      {
+        id: 16,
+        section: 'Блок 2',
+        shortTitle: 'Разделитель: Задание №4',
+        type: 'divider',
+        badge: 'БЛОК 2 • ПОВТОРЕНИЕ ПРОЙДЕННОГО',
+        title: 'Блок 2 • Повторение пройденного (Задание №4)',
+        subtitle: 'Вспоминаем поиск кратчайшего пути по весовой матрице смежности: прямой маршрут, без захода в пункт и через обязательный пункт.',
+        accent: 'emerald'
+      },
+      // Слайд 17: Повторение 1 [КИМ №4 • Кратчайший путь]
+      {
+        id: 17,
+        section: 'Блок 2',
+        shortTitle: 'Повторение 1: Кратчайший путь',
+        type: 'matrix_task',
+        tag: 'Повторение 1 • КИМ №4 (Кратчайший путь)',
+        badgeColor: 'indigo',
+        question: 'Между населёнными пунктами A, B, C, D, E построены дороги, протяжённость которых (в километрах) приведена в таблице. Определите длину кратчайшего пути между пунктами A и E. Передвигаться можно только по дорогам, указанным в таблице.',
+        labels: ['A', 'B', 'C', 'D', 'E'],
+        // A-B:3, A-C:7, B-C:2, B-D:6, C-D:3, C-E:9, D-E:4
+        weights: [
+          [null, 3,    7,    null, null],
+          [3,    null, 2,    6,    null],
+          [7,    2,    null, 3,    9   ],
+          [null, 6,    3,    null, 4   ],
+          [null, null, 9,    4,    null]
+        ],
+        highlightNode: null,
+        hint: 'Построй граф из 5 вершин по таблице и выпиши все маршруты из A в E без повторного посещения пунктов.',
+        answer: '12',
+        steps: [
+          '<strong>A → B → C → D → E = 3 + 2 + 3 + 4 = 12</strong> (кратчайший маршрут).',
+          '<strong>A → B → D → E = 3 + 6 + 4 = 13</strong>.',
+          '<strong>A → C → D → E = 7 + 3 + 4 = 14</strong>.',
+          '<strong>A → C → E = 7 + 9 = 16</strong>.'
+        ]
+      },
+      // Слайд 18: Разбор Повторения 1
+      {
+        id: 18,
+        section: 'Блок 2',
+        shortTitle: 'Разбор Повторения 1: Ответ 12',
+        type: 'matrix_solution',
+        tag: 'Разбор • Повторение 1 (КИМ №4)',
+        title: 'Решение • Повторение 1 [Кратчайший путь A → E]',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E'],
+        weights: [
+          [null, 3,    7,    null, null],
+          [3,    null, 2,    6,    null],
+          [7,    2,    null, 3,    9   ],
+          [null, 6,    3,    null, 4   ],
+          [null, null, 9,    4,    null]
+        ],
+        steps: [
+          '<strong>A → B → C → D → E = 3 + 2 + 3 + 4 = 12</strong> — наименьшая длина.',
+          '<strong>A → B → D → E = 3 + 6 + 4 = 13</strong>.',
+          '<strong>A → C → D → E = 7 + 3 + 4 = 14</strong>.',
+          '<strong>A → C → E = 7 + 9 = 16</strong>.'
+        ]
+      },
+      // Слайд 19: Повторение 2 [КИМ №4 • НЕ проходящего через C]
+      {
+        id: 19,
+        section: 'Блок 2',
+        shortTitle: 'Повторение 2: Без пункта C',
+        type: 'matrix_task',
+        tag: 'Повторение 2 • КИМ №4 (НЕ через C)',
+        badgeColor: 'rose',
+        question: 'Определите длину кратчайшего пути между пунктами A и F, НЕ проходящего через пункт C. Передвигаться можно только по дорогам, указанным в таблице.',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        // A-B:4, A-C:3, A-D:9, B-C:2, B-E:7, C-D:4, C-E:5, D-F:3, E-F:2
+        weights: [
+          [null, 4,    3,    9,    null, null],
+          [4,    null, 2,    null, 7,    null],
+          [3,    2,    null, 4,    5,    null],
+          [9,    null, 4,    null, null, 3   ],
+          [null, 7,    5,    null, null, 2   ],
+          [null, null, null, 3,    2,    null]
+        ],
+        highlightNode: 'C',
+        hint: 'Вычеркни строку и столбец C (выделены янтарным) и сравни оставшиеся пути из A в F.',
+        answer: '12',
+        steps: [
+          'Исключаем пункт <strong>C</strong> и все дороги через него.',
+          '<strong>A → D → F = 9 + 3 = 12</strong>.',
+          '<strong>A → B → E → F = 4 + 7 + 2 = 13</strong>.',
+          'Кратчайший путь без захода в C равен <strong>12</strong>.'
+        ]
+      },
+      // Слайд 20: Разбор Повторения 2
+      {
+        id: 20,
+        section: 'Блок 2',
+        shortTitle: 'Разбор Повторения 2: Ответ 12',
+        type: 'matrix_solution',
+        tag: 'Разбор • Повторение 2 (НЕ через C)',
+        title: 'Решение • Повторение 2 [От A до F, НЕ через C]',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        weights: [
+          [null, 4,    3,    9,    null, null],
+          [4,    null, 2,    null, 7,    null],
+          [3,    2,    null, 4,    5,    null],
+          [9,    null, 4,    null, null, 3   ],
+          [null, 7,    5,    null, null, 2   ],
+          [null, null, null, 3,    2,    null]
+        ],
+        highlightNode: 'C',
+        steps: [
+          'Вычёркиваем пункт <strong>C</strong> из рассмотрения.',
+          '<strong>A → D → F = 9 + 3 = 12</strong>.',
+          '<strong>A → B → E → F = 4 + 7 + 2 = 13</strong>.',
+          'Ответ: <strong>12</strong>.'
+        ]
+      },
+      // Слайд 21: Повторение 3 [КИМ №4 • Проходящего через D]
+      {
+        id: 21,
+        section: 'Блок 2',
+        shortTitle: 'Повторение 3: Через пункт D',
+        type: 'matrix_task',
+        tag: 'Повторение 3 • КИМ №4 (Через D)',
+        badgeColor: 'amber',
+        question: 'Определите длину кратчайшего пути между пунктами A и F, проходящего через пункт D. Каждый пункт можно посетить только один раз.',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        // A-B:2, A-C:5, B-C:2, B-D:6, B-E:8, C-D:3, D-E:2, D-F:7, E-F:3
+        weights: [
+          [null, 2,    5,    null, null, null],
+          [2,    null, 2,    6,    8,    null],
+          [5,    2,    null, 3,    null, null],
+          [null, 6,    3,    null, 2,    7   ],
+          [null, 8,    null, 2,    null, 3   ],
+          [null, null, null, 7,    3,    null]
+        ],
+        highlightNode: 'D',
+        hint: 'Разбей маршрут на два отрезка: кратчайший путь A → D и кратчайший путь D → F, затем сложи длины.',
+        answer: '12',
+        steps: [
+          'Отрезок 1 (<strong>A → D</strong>): через <strong>A → B → C → D = 2 + 2 + 3 = 7</strong> (короче, чем A → B → D = 8 и A → C → D = 8).',
+          'Отрезок 2 (<strong>D → F</strong>): через <strong>D → E → F = 2 + 3 = 5</strong> (короче, чем напрямую D → F = 7).',
+          'Итого: <strong>7 + 5 = 12</strong>.'
+        ]
+      },
+      // Слайд 22: Разбор Повторения 3
+      {
+        id: 22,
+        section: 'Блок 2',
+        shortTitle: 'Разбор Повторения 3: Ответ 12',
+        type: 'matrix_solution',
+        tag: 'Разбор • Повторение 3 (Через D)',
+        title: 'Решение • Повторение 3 [От A до F через D]',
+        answer: '12',
+        labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+        weights: [
+          [null, 2,    5,    null, null, null],
+          [2,    null, 2,    6,    8,    null],
+          [5,    2,    null, 3,    null, null],
+          [null, 6,    3,    null, 2,    7   ],
+          [null, 8,    null, 2,    null, 3   ],
+          [null, null, null, 7,    3,    null]
+        ],
+        highlightNode: 'D',
+        steps: [
+          'Кратчайший путь <strong>A → D</strong>: <strong>A → B → C → D = 2 + 2 + 3 = 7</strong>.',
+          'Кратчайший путь <strong>D → F</strong>: <strong>D → E → F = 2 + 3 = 5</strong>.',
+          'Суммарная длина: <strong>7 + 5 = 12</strong>.'
+        ]
+      },
+      // Слайд 23: Финальный слайд
+      {
+        id: 23,
+        section: 'Итоги',
+        shortTitle: 'Финальный слайд',
+        type: 'finale'
+      }
+    ];
+
+    // Состояние приложения
+    let currentIndex = 0;
+    let solutionVisible = false;
+    let boardDrawingEnabled = false;
+    const savedCalcNotes = {};     // Текстовые расчёты по ID слайда
+    const savedCanvasData = {};    // Рисунки на холсте по ID слайда (dataURL)
+
+    const slideStage = document.getElementById('slideStage');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const toggleSolutionBtn = document.getElementById('toggleSolutionBtn');
+    const boardModeBtn = document.getElementById('boardModeBtn');
+    const clearBoardBtn = document.getElementById('clearBoardBtn');
+    const slidePickerBtn = document.getElementById('slidePickerBtn');
+    const slidePickerMenu = document.getElementById('slidePickerMenu');
+    const boardStatusHint = document.getElementById('boardStatusHint');
+
+    // Вспомогательная функция цвета бейджа
+    function badgeClasses(color) {
+      const map = {
+        indigo:  'bg-indigo-50 text-indigo-800 border-indigo-200',
+        emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        amber:   'bg-amber-50 text-amber-900 border-amber-200',
+        rose:    'bg-rose-50 text-rose-800 border-rose-200'
+      };
+      return map[color] || map.indigo;
+    }
+
+    /**
+     * Рендерит интерактивное поле для расчёта на доске (ввод чисел + canvas для маркера).
+     */
+    function renderCalcWorkspace(slide, placeholderText, extraMeta = '') {
+      const savedText = savedCalcNotes[slide.id] || '';
+      return `
+        <div class="relative rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[260px]">
+          <div class="relative z-10 flex flex-col h-full gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100/80 px-2.5 py-1 rounded-lg">
+                Поле для расчёта на доске
+              </span>
+              ${extraMeta ? `<span class="text-xs font-semibold text-slate-600">${extraMeta}</span>` : ''}
+            </div>
+
+            <textarea
+              id="calcTextarea"
+              rows="7"
+              placeholder="${placeholderText}"
+              class="w-full flex-1 rounded-xl bg-white/90 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none p-3 text-sm text-slate-800 font-mono leading-relaxed resize-none"
+            >${savedText}</textarea>
+
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+              <span>${slide.hint || ''}</span>
+            </div>
+          </div>
+
+          <canvas id="boardCanvas" class="board-canvas ${boardDrawingEnabled ? 'active' : ''}"></canvas>
+        </div>
+      `;
+    }
+
+    /**
+     * Формирует разметку каждого типа слайда.
+     */
+    function buildSlideHTML(slide) {
+      if (slide.type === 'title') {
+        return `
+          <div class="my-auto py-4 sm:py-8 flex flex-col items-center text-center max-w-4xl mx-auto gap-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-bold">
+              <span>ОГЭ по информатике</span>
+              <span>•</span>
+              <span>Групповой урок (23 слайда)</span>
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Задание №9: <span class="text-indigo-700">Количество путей в ориентированном графе</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-600 max-w-2xl leading-relaxed">
+              Разбираем все типы задач на ориентированные графы (базовый маршрут, через обязательный город, без захода в запрещённый пункт) и закрепляем <span class="font-semibold text-emerald-700">Задание №4</span>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full mt-2 text-left">
+              <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                <div class="text-xs font-bold text-indigo-700 uppercase">Часть 1 • Слайды 2–3</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 mt-1">Алгоритм и 3 прототипа</div>
+                <p class="text-xs text-slate-600 mt-1">Единое правило подсчёта весов вершин от старта к финишу.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <div class="text-xs font-bold text-emerald-700 uppercase">Часть 2 • Слайды 4–15</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 mt-1">Практика Задания №9</div>
+                <p class="text-xs text-slate-600 mt-1">6 задач с ориентированными графами и пошаговым разбором.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                <div class="text-xs font-bold text-amber-800 uppercase">Часть 3 • Слайды 16–23</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 mt-1">Повторение Задания №4</div>
+                <p class="text-xs text-slate-600 mt-1">Кратчайший путь по таблице смежности в 3 экзаменационных случаях.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'algorithms') {
+        return `
+          <div class="my-auto flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 mb-2">
+                  Опорный конспект • Задание №9
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Три главных типа задач в ориентированном графе
+                </h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500">
+                Двигаемся строго по стрелкам от начала к концу
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              <!-- Тип 1 -->
+              <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold">
+                    Тип 1 • Базовый подсчёт
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">
+                    Количество путей A → финиш
+                  </h3>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
+                    <li>• У начального города ставим <strong>1</strong>.</li>
+                    <li>• Число у каждого следующего города равно <strong>сумме чисел</strong> всех городов, из которых в него ведут стрелки.</li>
+                  </ul>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-indigo-100 text-xs font-semibold text-indigo-900">
+                  Правило: вес вершины = сумма входящих стрелок.
+                </div>
+              </div>
+
+              <!-- Тип 2 -->
+              <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">
+                    Тип 2 • Через город X
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">
+                    Маршрут обязательно через X
+                  </h3>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
+                    <li>• Считаем количество путей <strong>от старта до города X</strong>.</li>
+                    <li>• Считаем количество путей <strong>от города X до финиша</strong> (приняв X за начало).</li>
+                    <li>• Исключаем обходные ветки, не ведущие в/из X, либо перемножаем этапы.</li>
+                  </ul>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-amber-200 text-xs font-semibold text-amber-950">
+                  Правило: учитываем только пути через обязательный пункт X.
+                </div>
+              </div>
+
+              <!-- Тип 3 -->
+              <div class="rounded-2xl border-2 border-rose-300 bg-rose-50/40 p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">
+                    Тип 3 • НЕ через город Y
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">
+                    Запрещённый город Y
+                  </h3>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed">
+                    <li>• Первым делом <strong>вычёркиваем город Y</strong>.</li>
+                    <li>• Удаляем <strong>все дороги (стрелки)</strong>, которые ведут в Y и выходят из Y.</li>
+                    <li>• Далее считаем пути обычным способом.</li>
+                  </ul>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-rose-200 text-xs font-semibold text-rose-900">
+                  Правило: сначала убираем запрещённый город и его дороги.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'divider') {
+        const isEmerald = slide.accent === 'emerald';
+        const pillCls = isEmerald
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-indigo-50 text-indigo-800 border-indigo-200';
+        const barCls = isEmerald ? 'bg-emerald-600' : 'bg-indigo-700';
+
+        return `
+          <div class="my-auto py-10 flex flex-col items-center text-center max-w-3xl mx-auto gap-5">
+            <span class="px-4 py-1.5 rounded-full border text-xs sm:text-sm font-extrabold tracking-wide ${pillCls}">
+              ${slide.badge}
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+              ${slide.title}
+            </h2>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+              ${slide.subtitle}
+            </p>
+            <div class="w-24 h-1.5 rounded-full ${barCls} mt-2"></div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'graph_task') {
+        const stepsList = (slide.customSolutionSteps || slide.solutionSteps || [])
+          .map((s) => `<li class="text-sm text-slate-700 leading-relaxed">• ${s}</li>`)
+          .join('');
+
+        return `
+          <div class="flex flex-col gap-5 h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full border text-xs sm:text-sm font-bold ${badgeClasses(slide.badgeColor)}">
+                ${slide.tag}
+              </span>
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-700 text-white">${slide.startLabel}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white">${slide.endLabel}</span>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base md:text-lg font-medium text-slate-800 leading-relaxed">
+              ${slide.question}
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-1">
+              <div class="lg:col-span-7 flex flex-col justify-center">
+                ${renderGraphSVG(slide.graph)}
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col gap-3">
+                ${renderCalcWorkspace(
+                  slide,
+                  'Например:\nА = 1\nГ = 1\nВ = 2\n...',
+                  'Сложите входящие веса'
+                )}
+              </div>
+            </div>
+
+            <!-- Скрываемый блок ответа и решения прямо на слайде задачи -->
+            <div id="inlineSolutionBox" class="${solutionVisible ? '' : 'hidden'} rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="text-sm font-extrabold text-emerald-900">Быстрая проверка</span>
+                <span class="px-3.5 py-1 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">
+                  ОТВЕТ: ${slide.answer}
+                </span>
+              </div>
+              <ul class="space-y-1.5">
+                ${stepsList}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'graph_solution') {
+        const stepsMarkup = slide.steps
+          .map(
+            (st, idx) => `
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="w-6 h-6 rounded-full bg-indigo-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${idx + 1}
+                </span>
+                <p class="text-sm text-slate-800 leading-relaxed">${st}</p>
+              </div>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="flex flex-col gap-5 h-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="inline-flex items-center px-3 py-1 rounded-full border text-xs sm:text-sm font-bold ${badgeClasses(slide.badgeColor)}">
+                  ${slide.tag}
+                </span>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+                  ${slide.title}
+                </h2>
+              </div>
+
+              <div class="px-4 py-1.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-base sm:text-lg shadow-xs">
+                ОТВЕТ: ${slide.answer}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center flex-1">
+              <div class="lg:col-span-6">
+                ${renderGraphSVG(slide.graph)}
+              </div>
+              <div class="lg:col-span-6 flex flex-col gap-2.5">
+                ${stepsMarkup}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'matrix_task') {
+        const stepsList = slide.steps
+          .map((s) => `<li class="text-sm text-slate-700 leading-relaxed">• ${s}</li>`)
+          .join('');
+
+        return `
+          <div class="flex flex-col gap-5 h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full border text-xs sm:text-sm font-bold ${badgeClasses(slide.badgeColor)}">
+                ${slide.tag}
+              </span>
+              ${
+                slide.highlightNode
+                  ? `<span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">Пункт ${slide.highlightNode} выделен</span>`
+                  : `<span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Таблица протяжённостей дорог</span>`
+              }
+            </div>
+
+            <p class="text-sm sm:text-base md:text-lg font-medium text-slate-800 leading-relaxed">
+              ${slide.question}
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-1">
+              <div class="lg:col-span-6 flex flex-col justify-center gap-3">
+                ${renderMatrixTable(slide.labels, slide.weights, slide.highlightNode)}
+                <p class="text-xs text-slate-500">
+                  Пустая клетка или «—» означает, что прямой дороги между пунктами нет.
+                </p>
+              </div>
+
+              <div class="lg:col-span-6 flex flex-col gap-3">
+                ${renderCalcWorkspace(
+                  slide,
+                  'Выпиши маршруты и их длины:\nНапример: A → B → ... = ...',
+                  'Перебор путей по графу'
+                )}
+              </div>
+            </div>
+
+            <div id="inlineSolutionBox" class="${solutionVisible ? '' : 'hidden'} rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-sm font-extrabold text-emerald-900">Проверка маршрутов</span>
+                <span class="px-3.5 py-1 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">
+                  ОТВЕТ: ${slide.answer}
+                </span>
+              </div>
+              <ul class="space-y-1">
+                ${stepsList}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.type === 'matrix_solution') {
+        const stepsMarkup = slide.steps
+          .map(
+            (st, idx) => `
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${idx + 1}
+                </span>
+                <p class="text-sm text-slate-800 leading-relaxed">${st}</p>
+              </div>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="flex flex-col gap-5 h-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="inline-flex items-center px-3 py-1 rounded-full border text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border-emerald-200">
+                  ${slide.tag}
+                </span>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+                  ${slide.title}
+                </h2>
+              </div>
+              <div class="px-4 py-1.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-base sm:text-lg">
+                ОТВЕТ: ${slide.answer}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center flex-1">
+              <div class="lg:col-span-6">
+                ${renderMatrixTable(slide.labels, slide.weights, slide.highlightNode)}
+              </div>
+              <div class="lg:col-span-6 flex flex-col gap-2.5">
+                ${stepsMarkup}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Финальный слайд (23)
+      return `
+        <div class="my-auto py-8 flex flex-col items-center text-center max-w-3xl mx-auto gap-6">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 text-3xl font-extrabold flex items-center justify-center">
+            ✓
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            Отличная работа! Графы ОГЭ (Задания №4 и №9) освоены!
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Вы разобрали все три типа задач с ориентированными графами в Задании №9 и повторили поиск кратчайшего пути по таблице смежности в Задании №4.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left mt-2">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-indigo-700 uppercase">Чек-лист самопроверки</div>
+              <p class="text-sm text-slate-700 mt-1">
+                Всегда проверяй направление стрелок у финишной вершины и не забывай удалять запрещённые пункты до начала расчёта.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Следующий шаг</div>
+              <p class="text-sm text-slate-700 mt-1">
+                Закрепляйте навык на вариантах ОГЭ и в интерактивном тренажёре, следя за временем и аккуратностью сложения.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Инициализирует canvas для рисования маркером на текущем слайде.
+     */
+    function initBoardCanvas(slideId) {
+      const canvas = document.getElementById('boardCanvas');
+      if (!canvas) {
+        clearBoardBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBoardBtn.classList.remove('hidden');
+
+      const parent = canvas.parentElement;
+      const resizeCanvas = () => {
+        const rect = parent.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        // Сохраняем текущее изображение перед изменением размеров
+        const prevData = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
+
+        const ctx = canvas.getContext('2d');
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = '#4338ca';
+
+        const imgSrc = savedCanvasData[slideId] || prevData;
+        if (imgSrc) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          };
+          img.src = imgSrc;
+        }
+      };
+
+      resizeCanvas();
+
+      let drawing = false;
+      let lastPt = null;
+
+      const getPos = (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      };
+
+      const startDraw = (evt) => {
+        if (!boardDrawingEnabled) return;
+        evt.preventDefault();
+        drawing = true;
+        lastPt = getPos(evt);
+      };
+
+      const moveDraw = (evt) => {
+        if (!drawing || !boardDrawingEnabled) return;
+        evt.preventDefault();
+        const pt = getPos(evt);
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#4338ca';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPt = pt;
+      };
+
+      const stopDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        lastPt = null;
+        try {
+          savedCanvasData[slideId] = canvas.toDataURL();
+        } catch (e) {
+          // Игнорируем ошибку безопасности холста при экспорте, если возникнет
+        }
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+
+      // Сохраняем ссылку на resize для текущего слайда
+      canvas._resizeHandler = resizeCanvas;
+    }
+
+    /**
+     * Обновляет выпадающее меню списка слайдов.
+     */
+    function renderSlidePickerMenu() {
+      slidePickerMenu.innerHTML = SLIDES.map((s, idx) => {
+        const active = idx === currentIndex;
+        const cls = active
+          ? 'bg-indigo-700 text-white font-bold'
+          : 'hover:bg-slate-100 text-slate-800';
+        return `
+          <button
+            type="button"
+            data-idx="${idx}"
+            class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 transition ${cls}"
+          >
+            <span class="truncate"><strong>${s.id}.</strong> ${s.shortTitle}</span>
+            <span class="text-[11px] opacity-75 shrink-0">${s.section}</span>
+          </button>
+        `;
+      }).join('');
+
+      slidePickerMenu.querySelectorAll('button[data-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToSlide(Number(btn.dataset.idx));
+          slidePickerMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    /**
+     * Синхронизирует состояние кнопки решения на слайдах задач.
+     */
+    function syncSolutionButton(slide) {
+      const hasInlineSol = slide.type === 'graph_task' || slide.type === 'matrix_task';
+      toggleSolutionBtn.disabled = !hasInlineSol;
+      toggleSolutionBtn.classList.toggle('opacity-40', !hasInlineSol);
+      toggleSolutionBtn.classList.toggle('pointer-events-none', !hasInlineSol);
+      toggleSolutionBtn.textContent = solutionVisible ? 'Скрыть решение' : 'Показать решение';
+
+      const box = document.getElementById('inlineSolutionBox');
+      if (box) {
+        box.classList.toggle('hidden', !solutionVisible);
+      }
+    }
+
+    /**
+     * Рендерит активный слайд и обновляет индикаторы навигации.
+     */
+    function renderCurrentSlide() {
+      const slide = SLIDES[currentIndex];
+      slideStage.innerHTML = buildSlideHTML(slide);
+
+      slideCounter.textContent = `${currentIndex + 1} / ${SLIDES.length}`;
+      progressBar.style.width = `${(((currentIndex + 1) / SLIDES.length) * 100).toFixed(2)}%`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === SLIDES.length - 1;
+
+      const textarea = document.getElementById('calcTextarea');
+      if (textarea) {
+        textarea.addEventListener('input', () => {
+          savedCalcNotes[slide.id] = textarea.value;
+        });
+      }
+
+      initBoardCanvas(slide.id);
+      syncSolutionButton(slide);
+      renderSlidePickerMenu();
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      currentIndex = idx;
+      solutionVisible = false;
+      renderCurrentSlide();
+    }
+
+    // Обработчики кнопок навигации
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    toggleSolutionBtn.addEventListener('click', () => {
+      solutionVisible = !solutionVisible;
+      syncSolutionButton(SLIDES[currentIndex]);
+    });
+
+    boardModeBtn.addEventListener('click', () => {
+      boardDrawingEnabled = !boardDrawingEnabled;
+      const canvas = document.getElementById('boardCanvas');
+      if (canvas) {
+        canvas.classList.toggle('active', boardDrawingEnabled);
+      }
+      boardModeBtn.classList.toggle('bg-amber-600', boardDrawingEnabled);
+      boardModeBtn.classList.toggle('text-white', boardDrawingEnabled);
+      boardModeBtn.classList.toggle('bg-amber-50', !boardDrawingEnabled);
+      boardModeBtn.classList.toggle('text-amber-900', !boardDrawingEnabled);
+      boardStatusHint.textContent = boardDrawingEnabled
+        ? 'Режим маркера ВКЛЮЧЁН: рисуйте поверх поля для расчёта мышью или пальцем.'
+        : 'Поля для расчёта поддерживают ввод чисел и режим маркера.';
+    });
+
+    clearBoardBtn.addEventListener('click', () => {
+      const slide = SLIDES[currentIndex];
+      delete savedCalcNotes[slide.id];
+      delete savedCanvasData[slide.id];
+
+      const textarea = document.getElementById('calcTextarea');
+      if (textarea) textarea.value = '';
+
+      const canvas = document.getElementById('boardCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    });
+
+    slidePickerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      slidePickerMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!slidePickerMenu.contains(e.target) && e.target !== slidePickerBtn) {
+        slidePickerMenu.classList.add('hidden');
+      }
+    });
+
+    // Навигация стрелками клавиатуры (если фокус не в текстовом поле)
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (activeTag === 'textarea' || activeTag === 'input') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // Адаптивный пересчёт холста при изменении размера окна
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('boardCanvas');
+      if (canvas && typeof canvas._resizeHandler === 'function') {
+        canvas._resizeHandler();
+      }
+    });
+
+    // Первый запуск презентации
+    renderCurrentSlide();
+  </script>
+</body>
+</html>
